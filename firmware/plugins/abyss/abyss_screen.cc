@@ -35,9 +35,19 @@ const int32_t kArcMs = 700;
 const int32_t kJump[3] = { 5, 3, 8 };              /* oct, 5th, oct + 5th in bands (5 an octave) */
 
 const char *const kNodeIds[] = { "palpen", "palblue", "paldkblue", "palgreen", "palwhite", "palorange", "paldkorange",
-                                 "dot0", "dot1", "dot2", "dot3", "pending", "pendlit" };
+                                 "dot0", "dot1", "dot2", "dot3", "pending", "pendlit", "palette" };
 enum { N_PEN, N_BLUE, N_DKBLUE, N_GREEN, N_WHITE, N_ORANGE, N_DKORANGE, N_DOT0, N_PENDING = N_DOT0 + kArcs, N_PENDLIT,
-       N_COUNT };
+       N_PALETTE, N_COUNT };
+
+/* 0.2: the palette's group is hidden by the code before every draw. Its display="none" in the SVG is not enough: the
+ * stock draws it anyway (op1emu gate 2026-11-30: the seven palette lines, (0, 0) to (1, 0), left a blended pixel at
+ * the screen's top left; cs_hall's one palette line shows the same in its own orange). A node hidden with
+ * coop_scr_visible is skipped by the group draw. */
+void HidePalette(void *scr)
+{
+    void *p = coop_scr_find(scr, "palette");
+    if (p) coop_scr_visible(p, 0);
+}
 static_assert(sizeof(kNodeIds) / sizeof(kNodeIds[0]) == N_COUNT, "node ids");
 
 struct Arc {
@@ -86,6 +96,7 @@ void ScreenInit(void *scr)
     pend_hold = 0;
     pend_ms = 0;
     Reset();
+    HidePalette(scr);
     if (!FindAll(scr, kNodeIds, nodes, N_COUNT)) return;
     for (int32_t i = 0; i < 7; ++i) {
         const uint8_t *c = LineStyle(scr, kNodeIds[i]);
@@ -181,6 +192,7 @@ inline int32_t LevelY(int32_t lv) { return (kBase << 10) - ((lv * kH) << 10) / 2
 
 void ScreenUpdate(void *scr, int dt, const coop_fx_view_t *v)
 {
+    HidePalette(scr);                              /* before every draw, not only once (cheap: a lookup and a byte) */
     if (!ready) {
         coop_scr_draw(scr, dt);
         return;

@@ -6,7 +6,8 @@
 Almost everything on this screen moves, so it is drawn by the code with raster lines (abyss_screen.cc): the
 waterfall's frames with hidden-line removal, the green damping envelope, the white shimmer arcs, the orange mix gauge
 and the freeze star. The SVG holds what the raster cannot draw, and the colours:
-- a hidden palette (one line per colour the code draws with, read through coop_scr_line_rgba);
+- a palette (one line per colour the code draws with, read through coop_scr_line_rgba), in a group the code hides
+  before every draw: the stock ignores display="none" in the file (abyss 0.2);
 - four white dots (r 2.5), one riding each shimmer arc, moved by the code;
 - the pending mark: three dark-blue dots with a blue one stepping across them while a grain change rebuilds.
 

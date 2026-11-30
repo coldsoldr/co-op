@@ -9,6 +9,10 @@ it as "abyss".
 
 Inspired by Geraint Luff's Atlantis reverb (algorithm description only).
 
+Versions: 0.1 (2026-11-30, op1emu gate clean: five positions, every control word, worst block 38.1 k); 0.2
+(2026-11-30) the screen hides its palette group itself (a stray pixel at the top left in 0.1, "Screen" below); the
+audio is unchanged (the same digest, host and simulator).
+
 No line of Atlantis' code was read (its licence is unchecked): abyss is written from the description in the owner's
 brief. It uses the shared FFT kernel `../shared/spectral` (coldsoldr) and the half-rate path's halfband filters
 `../shared/halfband_bfin.S` (Clouds, Emilie Gillet, MIT), as cs_hall does.
@@ -124,8 +128,14 @@ The owner's design A of 2026-11-30 (`spectral-screens.html`, `revA`): `abyss_scr
 - **Lines only, hidden lines removed**: the frames are drawn front to back with a floating horizon (per screen
   column, Q4): a frame is drawn only where it is above everything in front of it, cut where it crosses. No fills:
   the design's black occluders are replaced by the horizon.
-- **Raster lines** (`coop_scr_line`) for everything that moves; the SVG holds a hidden palette (the colours the
-  code draws with), the four hop dots and the pending mark. About 500 lines a frame with every frame up (13 frames).
+- **Raster lines** (`coop_scr_line`) for everything that moves; the SVG holds a palette (the colours the code draws
+  with), the four hop dots and the pending mark. About 500 lines a frame with every frame up (13 frames).
+- **Every group the SVG marks `display="none"` is hidden by the code** (`coop_scr_visible`), the palette before every
+  draw: the stock draws such a group anyway. 0.1 left it to the attribute, and the seven palette lines ((0, 0) to
+  (1, 0)) blended into one pixel at the screen's top left, RGB565 (16, 11, 7) (op1emu gate, 2026-11-30;
+  `I:\op1emu-tmp\gate\abyss_select-20261130-122341`). cs_hall's single palette line does the same in its orange
+  (181, 40, 57) in the gate screenshots of its screen (`det_fx_switch_*_fx_switch_end.png`). The hop dots and the
+  pending mark were always set by the code every frame.
 - **Display words** (`abyss.h` AbyssDisplay, 64 bytes at offset 0 of the position buffer): magic, a sequence number
   (once a hop), flags (pending, frozen, idle), the grain, 45 band levels as bytes. The screen reads them only while
   `view->live`, keeps its own history (one slot at a time: reset when the slot changes) and, when not live, draws
@@ -139,9 +149,9 @@ The owner's design A of 2026-11-30 (`spectral-screens.html`, `revA`): `abyss_scr
   2 x 5.4 KB, the windows 2 x 2.2 KB, the bit-reversal map 4 KB, the bands' state and the display words. `.bss`:
   the five pointers and the screen's own state (2.3 KB: its history and horizon). init is ~40 stores; the rings,
   tail and windows are cleared and built over the first 8 renders (dry passes, the wet silent).
-- **File** 38,380 bytes: `.text` 18,764 (the per-block code: render 2.5 KB, the hop's work 5.7 KB with every pass,
+- **File** 38,572 bytes (0.2; 0.1: 38,380): `.text` 18,812 (the per-block code: render 2.5 KB, the hop's work 5.7 KB with every pass,
   the kernels' 0.3 KB, the shared FFT kernel's C job 2.4 KB and the running assembly variant; the screen and the
-  build are not on the audio path), `.rodata` 14,464 (the FFT kernel's tables 9.6 KB, the phase codebook 4 KB).
+  build are not on the audio path), `.rodata` 14,476 (the FFT kernel's tables 9.6 KB, the phase codebook 4 KB).
 - **FFT mode: the fused passes (the kernel's default), not `SPEC_FLAG_RADIX2`.** The tail is noise with random
   phases: the fused passes' 55-60 dB (README of `shared/spectral`) is far under it and moves with it, and RADIX2
   would cost about 20 % more of the hop's biggest item (three transforms: 98 k of the hop at N = 2048).
@@ -211,7 +221,7 @@ so a hop that starts after silence carries its full work spread over its own blo
 
 ## Tests
 
-`make -C tests/host/abyss` (host, ~5 s), `make -C tests/host/abyss sim` (+ the Blackfin build in `bfin-elf-run`: the
+`make -C tests/host/abyss` (host, ~5 s: abyss_test and abyss_screen_check), `make -C tests/host/abyss sim` (+ the Blackfin build in `bfin-elf-run`: the
 same script's digest equal to the host's, so the assembly gives the C's bits; asm_lint; the cycle tables, ~10 min),
 `make -C tests/host/abyss prof` (the stage table).
 
@@ -257,6 +267,11 @@ Results (2026-11-30), all checks passing:
   0 blocks differ; a restart on a dirty buffer, 0 differ.
 - **Screen**: the horizon hides a back frame behind a taller front one (1 line drawn, the crossing) and shows it all
   behind a flat one (44 lines).
+- **Screen calls** (0.2, `abyss_screen_check.cc`, its own recording stand-in for the core's screen calls, every node
+  starting shown as the stock leaves a `display="none"` group): 858 updates over 6,000 blocks (sound and silence,
+  freeze, a grain change, live and not live): the palette group hidden at every draw; 365,017 raster lines, every
+  endpoint inside x 8..318, y 8..150 (drawn: x 22.0..316.6, y 19.7..136.0). With the hide taken out the check fails
+  at all 858 draws.
 - **Blackfin**: the simulator's digest of the script (every grain, shimmer, drift, freeze, silence to idle, a wake)
   equals the host's: abyss_bfin.S gives the C's bits. `tools/asm_lint.py`: 0 packets flagged.
 

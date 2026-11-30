@@ -32,6 +32,6 @@
     {"id": "freeze", "name": "freeze", "action": "click", "encoder": "orange", "kind": "latch", "bit": 0}
   ],
   "author": "coldsoldr",
-  "version": "0.1",
+  "version": "0.2",
   "description": "ABYSS, coldsoldr's spectral reverb: the tail held as a magnitude per frequency bin and played back with random phases, inspired by Geraint Luff's Atlantis reverb (algorithm description only). GPL-3.0-or-later with the OP-1 firmware permission; the shared spectral FFT kernel and the half-rate path's halfband filters (Clouds, Emilie Gillet, MIT). Mono sum into the tail at 22.05 kHz, two independent random-phase sides out (full width), the dry untouched. Blue decay (0.2-20 s), green tone (high damping corner 1.5-16 kHz), white shimmer, orange mix; fn + blue grain (50 / 64 / 80 / 100 ms), white click interval (oct / 5th / oct+5), fn + white drift (0-1200 cents/s, shift + fn + white: fine); orange click freezes the tail."
 }

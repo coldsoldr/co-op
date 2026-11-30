@@ -25,8 +25,16 @@ C_SRC := $(COOP)/abyss_tables.c $(SPEC)/spectral.c $(SPEC)/spectral_tables.c
 DEPS := $(CXX_SRC) $(C_SRC) $(wildcard $(COOP)/*.h $(SPEC)/*.h) $(COOP)/plugin.json
 
 .PHONY: all sim prof lint clean
-all: $(BUILD)/abyss_test
+all: $(BUILD)/abyss_test $(BUILD)/abyss_screen_check
 	$(BUILD)/abyss_test | tee $(BUILD)/host.txt
+	$(BUILD)/abyss_screen_check
+
+# 0.2: the screen against a recording stand-in for the core's calls (its own, not ../screen_host.cc): hidden groups
+# hidden by the code at every draw, raster lines inside the drawing area
+$(BUILD)/abyss_screen_check: abyss_screen_check.cc $(COOP)/abyss.cc $(COOP)/abyss_screen.cc $(COOP)/halfband.cc \
+                             ../fx_scratch_host.cc $(C_SRC) $(wildcard $(COOP)/*.h) $(COOP)/plugin.json $(BUILD)/abyss_test
+	$(HOST_CXX) $(CXXFLAGS) abyss_screen_check.cc $(COOP)/abyss.cc $(COOP)/abyss_screen.cc $(COOP)/halfband.cc \
+	  ../fx_scratch_host.cc $(BUILD)/abyss_tables.o $(BUILD)/spectral.o $(BUILD)/spectral_tables.o -o $@
 
 sim: all lint $(BUILD)/abyss_sim.elf
 	$(BFIN)/bfin-elf-run $(BUILD)/abyss_sim.elf | tee $(BUILD)/sim.txt
