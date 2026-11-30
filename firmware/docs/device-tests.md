@@ -4099,3 +4099,51 @@ Not shown in op1emu [I]:
 **If something is wrong:** remove the files with the librarian. Nothing here touches the firmware.
 
 Result: (pending)
+
+**Device, 2026-11-30 (the owner, Opus 2, op1-plugins 2.3.0)** [C device]:
+- **prism** works nicely.
+- **abyss 0.2** was too much. The owner saw crackles and dropouts, a sluggish UI and screen, and it would not load or it
+  crashed.
+- No figures yet:
+  - the coop stats channel is not there under Opus;
+  - Opus's "audio: worst N" for the plugin and the crash log in the disk's `logs` folder were not read.
+
+**abyss 0.3, the light build** (7bf5c1c, `plugins/abyss/README.md`). The owner chose the lightest option:
+- the tail at 11.025 kHz, so the wet ends near 5 kHz;
+- one 1024-point FFT at 50 % overlap for every grain: 40 / 50 / 64 / 80 ms, default 64;
+- one inverse a hop;
+- tone 1-5 kHz;
+- a screen of at most 150 raster lines (0.2: about 500).
+
+The rebuild also fixed:
+- a namespace const initialised by a call. It became a `.ctors` entry that never runs in a plugin. `pack.py` does not
+  refuse `.ctors`: open.
+- an unaligned word store in the half-band interpolator's assembly (exception 0x24 in the simulator; 0.2's buffers
+  happened to be aligned).
+
+The files:
+- `abyss.coop` 0.3: 41,180 bytes, sha256 `8d8ffe9a9a935b8184c2369ee1fdab0fcc33f8319cbb3b9beaccf152a676355c`, scratch 19,488.
+- `abyss.opmod` 2.3.1: op1-plugins 7bd72a4, sha256 `7162d035535457ab70715679969231b21d86d1034a358fb999be863444cdee4d`.
+- Both are in Downloads.
+
+**Simulator**, mean 5.2-9.1 k a block, no block over 12 k:
+- The 40 ms grain is 8.1-9.1 k, over the 8 k aimed for.
+- 0.2 was 18-28 k, with blocks up to 40 k.
+
+**op1emu** [C op1emu, e17b core]:
+- `det_fx_abyss_select`: `fx1_plugin=4789/10701` (0.1: 14708/34276).
+- `det_fx_abyss`:
+  - every fxctl word as before, `p0=36861i2:3/1/1332/0 ... p4=52679i1:1/1/0/0`;
+  - `s2_instr=4331/11521 s2_master=7287/10516 fx1_plugin=3395/10702`;
+  - `plugmem used 36776 ... fxbuf 19488`.
+- Both runs: no fault, `cb_over 0`, `slow count 0`.
+- The screenshots show the lighter Waterfall, and the top-left stray pixel is gone.
+
+**To do:**
+1. Put `abyss.opmod` 2.3.1 and `prism.opmod` 2.3.1 in the `mods` folder.
+2. Play abyss at its heaviest: the 40 ms grain, shimmer and drift up, chords, with an engine beside it. Listen for
+   crackles, and check whether the UI keeps up.
+3. Read abyss's "audio: worst N" in the mods list (orange push on its row, developer mode).
+4. If 0.2 left a crash log in `logs`, read it with `plugin-kit/tools/crashlog.py`.
+
+Result: (pending)
