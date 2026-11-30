@@ -1,0 +1,225 @@
+# prism 0.1 gate (plugins/prism/README.md "Not done / open"): det_fx_cs_hall.txt's walk through the five effect
+# positions with prism alone on the NAND, its controls in place of cs_hall's. The stock FX list is alphabetical with the
+# plugin sorted in: cwo, delay, grid, nitro, phone, prism (row 5), punch, spring: `ccw 96` clamps at the top, then
+# `cw 40` (8 encoder steps a row). Each selection takes 1.5 s more than cs_hall's (the cw 40), so the events after it
+# sit 1.5 s later each time. FX 2's list is the eight stock types then the plugin: `cw 6` as cs_hall.
+# Guest-timed; `turn ENC cw 2` = one detent (1024).
+# prism's controls: blue click sync (word 5, steps off / on, wraps), fn + green pattern (word 6, 4 steps ramp / arch /
+# zigzag / random, one a detent, wraps), fn + white damp (word 7, continuous, default 9830, 328 a coarse detent;
+# shift + fn + white fine, 20 / 21), orange click freeze (latch bit 0). Green click and fn + blue are undeclared.
+# Expected words 5/6/7/latch per position (stats line fxctl, pN=blocks i inits:w5/w6/w7/latch), from the defaults
+# 0/0/9830/0:
+#  p0 synth FX 1: fn + green 1 down (0 wraps to 3, random), green click (undeclared: ignored), fn + white 4 down
+#     (8518), shift + fn + white 1 fine down (8498 or 8497), blue click (sync on), orange click (freeze on)
+#                                          -> 1/3/8498/0 at the end (the drum visit restarts the effect: latch cleared)
+#  p3 instrument FX 2: fn + green 2 up (2, zigzag), fn + white 2 up (10486), orange twice (freeze on, off), green
+#     click (ignored), a blue push with shift pressed before its release (cancelled: sync stays off)
+#                                                                  -> 0/2/10486/0
+#  p2 master FX 1: fn + green 1 up (1, arch), blue click (sync on), orange (freeze on)   -> 1/1/9830/1
+#  p4 master FX 2: fn + white 2 down (9174), fn + green 3 down (0 wraps: 3, 2, 1)       -> 0/1/9174/0
+#  p1 drum FX 1: fn + green 1 up (1), shift + fn + white 1 fine up (9850), blue click (sync on) -> 1/1/9850/0
+# Then a synth chord and drum keys through it (mix at its default 0.45; p0 sync on at the stock tempo, pattern
+# random; the master frozen on silence: its wet holds nothing), the page left on the drum's FX page (prism's screen,
+# live) for the end screenshot. Stats: plugins seen 1 loaded 1 failed 0, no fault; fxctl as above; the cost line's
+# fx1_plugin / s2_instr / s2_master (emulator figures).
+accel 64 -64 512
+wait-frames 1 300000
+at 26000
+tap synth 200
+at 27500
+tap t3 200
+at 29000
+press shift
+at 29200
+tap t3 200
+at 29700
+release shift
+at 31000
+turn enc1 ccw 96
+at 33200
+turn enc1 cw 40
+at 35500
+tap seq 200
+at 36500
+tap synth 200
+at 37500
+tap t3 200
+at 38500
+tap t3 200
+at 39500
+press help
+at 39800
+turn enc2 ccw 2
+at 40500
+release help
+at 41500
+tap enc2 200
+at 42500
+press help
+at 42800
+turn enc3 ccw 8
+at 43200
+press shift
+at 43500
+turn enc3 ccw 2
+at 43900
+release help
+at 44100
+release shift
+at 45200
+tap enc1 200
+at 46500
+tap enc4 200
+at 48000
+tap drop 200
+at 49500
+press shift
+at 49700
+turn enc1 cw 6
+at 50300
+release shift
+at 51000
+tap enc1 200
+at 52500
+tap t3 200
+at 54000
+press help
+at 54300
+turn enc2 cw 4
+at 54700
+turn enc3 cw 4
+at 55100
+release help
+at 55500
+tap enc4 200
+at 56300
+tap enc4 200
+at 57100
+tap enc2 200
+at 57900
+press enc1
+at 58100
+press shift
+at 58300
+release enc1
+at 58500
+release shift
+at 59500
+tap lift 200
+at 60500
+tap mixer 200
+at 62000
+tap t3 200
+at 63500
+press shift
+at 63700
+tap t3 200
+at 64200
+release shift
+at 65500
+turn enc1 ccw 96
+at 67700
+turn enc1 cw 40
+at 70000
+tap seq 200
+at 71000
+tap mixer 200
+at 72000
+tap t3 200
+at 72800
+tap t3 200
+at 73500
+press help
+at 73800
+turn enc2 cw 2
+at 74300
+release help
+at 74800
+tap enc1 200
+at 75500
+tap enc4 200
+at 76500
+tap drop 200
+at 78000
+press shift
+at 78200
+turn enc1 cw 6
+at 78800
+release shift
+at 79500
+tap enc1 200
+at 81000
+tap t3 200
+at 82500
+press help
+at 82800
+turn enc3 ccw 4
+at 83100
+turn enc2 ccw 6
+at 83600
+release help
+at 84500
+tap lift 200
+at 85500
+tap drum 200
+at 87000
+tap t3 200
+at 88500
+press shift
+at 88700
+tap t3 200
+at 89200
+release shift
+at 90500
+turn enc1 ccw 96
+at 92700
+turn enc1 cw 40
+at 95000
+tap seq 200
+at 96000
+tap drum 200
+at 97000
+tap t3 200
+at 97700
+tap t3 200
+at 98500
+press help
+at 98800
+turn enc2 cw 2
+at 99300
+release help
+at 100000
+press shift
+at 100200
+press help
+at 100500
+turn enc3 cw 2
+at 101000
+release help
+at 101200
+release shift
+at 102000
+tap enc1 200
+at 103000
+tap synth 200
+at 104000
+press c4
+press e4
+press g4
+at 106000
+release c4
+release e4
+release g4
+at 107000
+tap drum 200
+at 108000
+press c4
+at 108500
+release c4
+press d4
+at 109000
+release d4
+wait 150000
+screenshot /root/op1emu-work/prism_end.ppm
+wait 3000
+quit
