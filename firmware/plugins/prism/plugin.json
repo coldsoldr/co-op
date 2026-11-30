@@ -30,6 +30,6 @@
     {"id": "freeze", "name": "freeze", "action": "click", "encoder": "orange", "kind": "latch", "bit": 0}
   ],
   "author": "coldsoldr",
-  "version": "0.1",
+  "version": "0.2",
   "description": "prism, coldsoldr's band-split spectral delay (GPL-3.0-or-later with the OP-1 firmware permission; its half-rate path is Clouds' halfband filters and Rings' soft limit, Emilie Gillet, MIT). The input's mono sum at 22.05 kHz through an STFT (512 / 256, the shared spectral kernel), 24 log-spaced bands each with its own delay (whole hops, up to 2.2 s) and feedback, even bands left and odd right; the dry passes at 44.1 kHz. Blue time (10 ms - 2 s, or a tempo division when synced), green shape (how far and which way the band times spread around it, +-2 octaves), white feedback (0-95 %), orange mix; blue click sync, fn + green pattern (ramp, arch, zigzag, random), fn + white damp (high bands lose more each repeat; shift + fn + white fine); orange click freezes the repeats."
 }

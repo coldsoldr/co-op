@@ -799,7 +799,9 @@ extern "C" uint32_t prism_prof[16];
 #endif
 
 void Cost(const char* name, const Set& s0, int fill, int blocks, int what) {
-  // what: 0 noise, 1 noise then freeze, 2 noise with the time and tempo moving every hop, 3 idle (silence from init)
+  // what: 0 noise, 1 noise then freeze, 2 noise with the time and tempo moving every hop, 3 idle (silence from init),
+  // 4 / 5 / 6 the transitions: silence (4: long enough to idle; 5: 40 blocks, not idle) or quiet noise (6: +-3 LSB)
+  // for `fill` blocks, then noise, measured from its first block (the first echoes come back in the window)
   Set s = s0;
   SetTempo(120);
   coop_fx_scratch_dirty(0);
@@ -816,7 +818,9 @@ void Cost(const char* name, const Set& s0, int fill, int blocks, int what) {
     const int blk = St(0).blk;
     if (what == 1 && b == fill) { s.freeze = 1; Words(s, p); }
     if (what == 2 && (b % 8) == 0) { s.time = 8000 + (b * 997) % 20000; s.shape = (b * 1231) % 32768; Words(s, p); SetTempo(90 + (b % 64)); }
-    for (int i = 0; i < kB; ++i) { il[i] = what == 3 ? 0 : Noise(12000); ir[i] = what == 3 ? 0 : Noise(12000); }
+    const int amp = what == 3 || ((what == 4 || what == 5) && b < fill) ? 0 : (what == 6 && b < fill ? 3 : 12000);
+    for (int i = 0; i < kB; ++i) { il[i] = amp ? Noise(amp) : 0; ir[i] = amp ? Noise(amp) : 0; }
+    if (what >= 4 && b == fill - 1) std::printf("    (before the noise: %s)\n", (St(0).disp.flags & kDispIdle) ? "idle" : "not idle");
     int32_t l[kB], r[kB];
     for (int i = 0; i < kB; ++i) { l[i] = il[i] * 65536; r[i] = ir[i] * 65536; }
     const uint32_t c0 = Cycles();
@@ -864,6 +868,11 @@ int main(int argc, char** argv) {
     Set y = d; y.sync = 1;
     Cost("sync, time / shape / tempo moving every hop", y, 400, 512, 2);
     Cost("idle (silence from init: the store empty)", d, 1700, 512, 3);
+    Cost("idle, then noise", d, 1700, 512, 4);
+    Cost("40 blocks of silence (not idle), then noise", d, 40, 512, 5);
+    Cost("quiet noise (+-3 LSB), then noise", d, 400, 512, 6);
+    Set f = d; f.fb = 32767; f.time = 30000;
+    Cost("idle, then noise: feedback 95 %, time 1.6 s (3 s measured)", f, 1700, 2048, 4);
     return 0;
   }
 #endif

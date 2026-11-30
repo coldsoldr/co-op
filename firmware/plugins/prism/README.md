@@ -1,6 +1,6 @@
 # prism: a band-split spectral delay
 
-coldsoldr's own coop effect (0.1, 2026-11-30), GPL-3.0-or-later with the OP-1 firmware permission; its half-rate path
+coldsoldr's own coop effect (0.2, 2026-11-30), GPL-3.0-or-later with the OP-1 firmware permission; its half-rate path
 (`halfband.h`, `halfband.cc`, `../shared/halfband_bfin.S`) is Clouds' half-band pair and Rings' soft limit (Emilie
 Gillet, MIT: `LICENSE-MIT`). The list shows it as "prism". The approved design is the owner's spectral-screens mock
 (2026-11): the control fit and screen C, "Sonar".
@@ -108,7 +108,7 @@ R(t) = 8 + lt(t) × 48, with lt(t) = log(t / 10 ms) / log(220).
 
 ## Memory, L1, cost
 
-- **Scratch:** `State` is 110,232 bytes; plugin.json declares `"scratch": 110272`.
+- **Scratch:** `State` is 110,240 bytes (0.2: + the full hop's work); plugin.json declares `"scratch": 110272`.
   - The store is 190 frames × (512 mantissa bytes + 24 exponents): 101,840 bytes.
   - Then the input ring (1 KB), head / tail (2 KB), three transform buffers (3 KB), the band temporary (424 bytes),
     the half-rate path and the control state.
@@ -116,21 +116,28 @@ R(t) = 8 + lt(t) × 48, with lt(t) = log(t / 10 ms) / log(220).
 - **init is cheap:** it resets the control state, binds the buffer and arms a clear of 7,632 bytes (the input ring,
   the wet, and every band exponent set to "silent"). The renders do the clear at 4 KB a block, 2 blocks (2.9 ms) dry
   with the wet muted. The mantissas are never cleared: a silent exponent means they are not read.
-- **File:** 35,204 bytes; `.text` 15,488 and `.rodata` 11,144 (the kernel's tables are 9,616 of it).
+- **File:** 35,260 bytes; `.text` 15,544 and `.rodata` 11,144 (the kernel's tables are 9,616 of it).
   - Imports: `coop_fx_scratch`, `coop_tempo_bpm_q16` (e10) and the e9 screen calls.
   - asm: no new assembly. `tools/asm_lint.py` on the two shared kernel files: 0 packets flagged.
 - **L1:** none (effects have no L1 lease yet).
 - **Cycles, simulator** (`make -C tests/host/prism sim`): the whole `render()` in `bfin-elf-run`, mean / max a block
-  over 512 blocks (64 hops) after a fill, noise in.
+  over 512 blocks (64 hops), noise in. Steady cases are measured after a fill of noise; the transitions from the first
+  block of noise, so the first echoes come back inside the window (2,048 blocks for the 1.6 s case).
 
-| Setting | mean | max |
-|---|---|---|
-| defaults (time 0.6, shape 0.7, feedback 0.55, mix 0.45, ramp) | 18,627 | 20,575 |
-| feedback 95 %, shape +1, random | 18,632 | 20,639 |
-| time 1.6 s, shape −1, arch | 17,705 | 19,431 |
-| frozen | 16,415 | 20,849 |
-| sync, with time, shape and the tempo moving every hop (all 24 bands crossfading all the time) | 20,720 | 24,472 |
-| idle (the store and the input silent) | 1,061 | 2,245 |
+| Setting | 0.2 mean | 0.2 max | 0.1 mean / max |
+|---|---|---|---|
+| defaults (time 0.6, shape 0.7, feedback 0.55, mix 0.45, ramp) | 18,618 | 22,542 | 18,627 / 20,575 |
+| feedback 95 %, shape +1, random | 18,685 | 22,599 | 18,632 / 20,639 |
+| time 1.6 s, shape −1, arch | 17,781 | 21,374 | 17,705 / 19,431 |
+| frozen | 16,218 | 21,368 | 16,415 / 20,849 |
+| sync, with time, shape and the tempo moving every hop (all 24 bands crossfading all the time) | 20,713 | 24,712 | 20,720 / 24,472 |
+| idle (the store and the input silent) | 1,061 | 2,245 | 1,061 / 2,245 |
+| **transition:** idle, then noise | 17,405 | 22,542 | 17.4 k / 45,179 (the gate's) |
+| **transition:** 40 blocks of silence (not idle), then noise | 17,514 | 22,536 | 44.7 k (the gate's) |
+| **transition:** quiet noise (±3 LSB), then noise | 18,337 | 22,536 | |
+| **transition:** idle, then noise, feedback 95 %, time 1.6 s (2,048 blocks) | 16,923 | 22,619 | |
+
+op1emu (the gate, 0.1): `fx1_plugin` max 39,574, `s2_master` max 39,164 — the transition spike below, fixed in 0.2.
 
 - **What a hop costs**, simulator, at the defaults (`-DPRISM_PROFILE`):
   - the forward transform 13.9 k;
@@ -141,9 +148,17 @@ R(t) = 8 + lt(t) × 48, with lt(t) = log(t / 10 ms) / log(220).
     the display words 0.2 k.
 - **Even blocks: the scheduler.**
   - Each block adds a credit and the work runs while there is credit; block 7 finishes the rest.
-  - The credit is the last hop's measured work over 8, measured with the CYCLES register on the Blackfin, so the
-    spread follows the device's real costs (crossfades and silent sides included).
-  - The slicing never changes the result: a frame always finishes in its hop.
+  - Work is charged what it really took (the CYCLES register on the Blackfin), so the spread follows the device's own
+    costs.
+  - The credit a block is a hop's work over 8, the larger of the hop before's and a full hop's. A full hop is the
+    latest that ran both inverse transforms (a peak that decays by 1/64 a full hop), and never under 100 k.
+  - **0.1 budgeted from the hop before alone.** While the wet was silent its inverses were skipped and the target fell.
+    The hop where the first echoes came back, a band time after sound started again, then left both inverses to block
+    7: 45 k in the simulator, 39.6 k in op1emu.
+  - The steady max rises by about 2 k: the work now goes earlier, as a full hop's share, and the late blocks are
+    lighter.
+  - The slicing never changes the result: a frame always finishes in its hop (the digest, idle and every host test are
+    unchanged).
 - **Expect the device 10-35 % above these figures.** Device: pending.
 
 ## Tests (`tests/host/prism`)

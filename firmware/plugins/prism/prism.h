@@ -88,6 +88,7 @@ struct State {
     int32_t credit;                         /* cycles of work the hop may still do in this block (Work) */
     int32_t target;                         /* cycles of work a block, from the hop before */
     int32_t work_sum;                       /* this hop's work so far, cycles */
+    int32_t full_work;                      /* a full hop's work (both inverses), a decaying peak, cycles */
     int32_t xs;                             /* the forward spectrum's shift into DFT units: (x << 16) >> xs */
     int32_t emax[2];                        /* the largest band exponent read for each side, or -1: the side is silent */
     int32_t frame_nz;                       /* a band was stored non-silent this hop */

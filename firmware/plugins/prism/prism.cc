@@ -59,14 +59,17 @@ inline int32_t Abs(int32_t v) { return v < 0 ? -v : v; }
 
 /* The hop's work spread over its 8 blocks. Each block adds a target's worth of cycles to a credit and the work runs while
  * there is credit (a band at a time, the transforms a unit at a time); block 7 finishes whatever is left. On the
- * Blackfin each piece is charged what it really took (the CYCLES register, as cs_hall reads it) and the target is a
- * hop's measured work (the window and the overlap-add included) over 8, from the hop before: the spread follows the
- * device's own costs, crossfades and silent sides included. Elsewhere (the host tests) the charges are the estimates
- * below. Where the work happens never changes what it computes: a frame is finished in its hop whatever the slicing. */
+ * Blackfin each piece is charged what it really took (the CYCLES register, as cs_hall reads it). The target is a hop's
+ * work over 8, the larger of the hop before's and a full hop's: the latest hop that ran both inverse transforms (a
+ * peak that decays by 1/64 a full hop), and never under kFullHop. 0.1 budgeted from the hop before alone: while the
+ * wet was silent its inverses were skipped and the target fell, so the hop where the first echoes came back (a band
+ * time after sound started again) left both inverses to block 7 (45 k in the simulator; 39.6 k in op1emu). Elsewhere
+ * (the host tests) the charges are the estimates below. Where the work happens never changes what it computes: a frame
+ * is finished in its hop whatever the slicing. */
 const int32_t kUnitCycles = 10;             /* a transform unit (SPEC_FLAG_RADIX2, N 512), simulator */
 const int32_t kStoreBand = 290, kStoreBin = 64, kOutBand = 120, kOutBin = 36;   /* the host's estimates, cycles */
 const int32_t kWindowCycles = 3100, kOlaCycles = 9400, kSidesCycles = 1800;
-const int32_t kWorkFirst = 90000;           /* a hop's work before the first is measured */
+const int32_t kFullHop = 100000;            /* a full hop at least (the simulator's: about 92 k at the defaults) */
 
 #if defined(__bfin__)
 inline uint32_t Clock() { uint32_t c; __asm__ __volatile__("%0 = CYCLES;" : "=d"(c)); return c; }
@@ -635,8 +638,9 @@ int init(int slot)
     s.stage = ST_DONE;
     s.cursor = 0;
     s.credit = 0;
-    s.work_sum = kWorkFirst;
-    s.target = kWorkFirst / kBlocksPerHop;
+    s.work_sum = kFullHop;
+    s.full_work = kFullHop;
+    s.target = kFullHop / kBlocksPerHop;
     s.xs = 32;
     s.emax[0] = s.emax[1] = -1;
     s.frame_nz = 0;
@@ -709,7 +713,13 @@ void render(int slot, int32_t *l, int32_t *r, const int16_t *params, int n)
         spec_job_start(&s.job[0], s.fwd, kLog2N, 0, 0);
         s.job[0].flags = SPEC_FLAG_RADIX2;
         s.stage = ST_FWD;
-        int32_t t = s.work_sum / kBlocksPerHop + 256;      /* the last hop's work over 8, a little over */
+        if (s.emax[0] >= 0 && s.emax[1] >= 0) {            /* the hop before was full: both inverses ran */
+            const int32_t decayed = s.full_work - (s.full_work >> 6);
+            s.full_work = s.work_sum > decayed ? s.work_sum : decayed;
+        }
+        if (s.full_work < kFullHop) s.full_work = kFullHop;
+        const int32_t w = s.work_sum > s.full_work ? s.work_sum : s.full_work;
+        int32_t t = w / kBlocksPerHop + 256;               /* over 8, a little over */
         s.target = t < 2000 ? 2000 : (t > 40000 ? 40000 : t);
         s.work_sum = 0;
         s.credit = 0;
