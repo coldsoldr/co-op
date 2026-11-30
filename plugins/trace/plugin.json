@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "trace",
+  "name": "TRACE",
+  "firmware": "op1/opus",
+  "kind": "feature",
+  "author": "ESC_CODE",
+  "description": "Five envelope followers derived from live audio.",
+  "license": "GPL-3.0-only",
+  "link": "https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/VolkerJunginger/OP-1",
+  "requires": "opus 2.58",
+  "tags": [
+    "feature",
+    "opus"
+  ]
+}

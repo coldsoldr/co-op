@@ -953,6 +953,30 @@
       "added": "2026-11-24",
       "draft": false,
       "source": "https://github.com/LizardMan245/opus"
+    },
+    {
+      "id": "tangle",
+      "added": "2026-11-29",
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "draft": true
+    },
+    {
+      "id": "tilt",
+      "added": "2026-11-29",
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "draft": true
+    },
+    {
+      "id": "trace",
+      "added": "2026-11-29",
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "draft": true
+    },
+    {
+      "id": "twist",
+      "added": "2026-11-29",
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "draft": true
     }
   ]
 }
