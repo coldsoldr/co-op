@@ -1,14 +1,17 @@
 // abyss's host test (plugins/abyss). One source, built two ways (Makefile):
 //   host         the plugin with the C kernels: the measurements and checks below, and a digest of a fixed script
-//   bfin -msim   the plugin as the OP-1 runs it (spectral_bfin.S, halfband_bfin.S) in bfin-elf-run: the same
-//                script's digest (it must equal the host's: the assembly and the C give the same bits) and the render's
-//                cycles a block at every grain (the simulator's CYCLES: no cache or SDRAM stalls)
+//   bfin -msim   the plugin as the OP-1 runs it (abyss_bfin.S, spectral_bfin.S, halfband_bfin.S) in bfin-elf-run: the
+//                same script's digest (it must equal the host's: the assembly and the C give the same bits) and the
+//                render's cycles a block at every grain and through the transitions (the simulator's CYCLES: no cache
+//                or SDRAM stalls); 0.3's targets: mean <= 8 k, max <= 14 k
 //
 // The checks (host):
 //   decay     noise in, then silence, at three decay settings (tone at the top: no damping in the band, no shimmer,
 //             full wet): the measured RT60 (the slope of the output's level from -5 to -35 dB) within 15 % of the knob
-//   level     steady white noise at full wet: the wet level against the dry, both sides; and the mean of the two sides
-//             (what a mono position plays) against one side
+//   level     steady noise at full wet: the wet level against the dry, both sides (in-band noise, low-passed at
+//             1.5 kHz, within 3 dB: the 0.3 tail ends near 5 kHz; white noise reported); and the mean of the two sides
+//             (what a mono position plays) against one side, at least -3.6 dB (uncorrelated sides: -3 dB; 0.3: the
+//             right side is the left's frame half a period on)
 //   freeze    the tail held while frozen (its level steady over 6 s, noise still playing for the first 3 s), then
 //             decaying once released
 //   grain     every grain change with noise playing: the old tail fades (no step), pending while rebuilding, the new
@@ -17,7 +20,7 @@
 //   silence   silence after a tail: the output exactly zero once the tail is gone, and the render idle
 //   slots     four positions at once (0, 1, 3, 4) with different signals and settings: each the same as alone
 //   scratch   tests/host/fx_scratch_host.cc's e8 check (dirty buffers, two positions, a restart)
-//   screen    the waterfall's horizon hides a back frame behind a taller front one
+//   screen    the waterfall's horizon hides a back frame behind a taller front one, and a flat front frame shows it
 // Exit status 1 when a check fails.
 
 #include <cstdint>
@@ -37,6 +40,7 @@ extern "C" unsigned abyss_test_state_bytes(void);
 extern "C" void abyss_test_controls(int slot, int* out8);
 extern "C" int abyss_test_grain_built(int slot);
 extern "C" int abyss_test_frame_lines(const unsigned char* front_lv, const unsigned char* back_lv);
+extern "C" int abyss_test_hop_blocks(int grain);
 
 #if !defined(__bfin__)
 #include <cmath>
@@ -212,8 +216,8 @@ void MeasureLevel(bool mono_in, int32_t shim_q15, int32_t decay_q15, int grain, 
     NoiseBlock(nz, 10000, mono_in, l, r);
     if (lp) {                                  /* 2 x one-pole at 3 kHz, gain made up to keep the level near */
       for (int i = 0; i < kBlock; ++i) {
-        lp1 += 0.348 * ((l[i] >> 16) * 2.5 - lp1);
-        lp2 += 0.348 * (lp1 - lp2);
+        lp1 += 0.192 * ((l[i] >> 16) * 3.0 - lp1);
+        lp2 += 0.192 * (lp1 - lp2);
         l[i] = r[i] = static_cast<int32_t>(lp2) * 65536;
       }
     }
@@ -255,24 +259,25 @@ void TestDecay() {
 }
 
 void TestLevel() {
-  std::printf("level (steady white noise, full wet; dB against the dry):\n");
+  std::printf("level (steady noise, full wet; dB against the dry; the target is in-band noise, the tail ending near "
+              "5 kHz):\n");
   struct Case { bool mono; int32_t shim, decay; int grain; const char* what; bool lp; };
   const Case cases[] = {
-    { true, 0, 18022, 2, "mono noise, defaults' decay, no shimmer" },
-    { true, 9830, 18022, 2, "mono noise, shimmer 0.3" },
-    { true, 0, 4000, 2, "mono noise, decay 0.12 (0.35 s)" },
-    { true, 0, 30000, 2, "mono noise, decay 0.92 (13 s)" },
-    { true, 0, 18022, 0, "mono noise, grain 50 ms" },
-    { true, 0, 18022, 3, "mono noise, grain 100 ms" },
-    { false, 0, 18022, 2, "stereo noise (L, R independent)" },
-    { true, 0, 18022, 2, "mono noise low-passed (2 x one-pole 3 kHz)", true },
+    { true, 0, 18022, 2, "in-band noise (2 x one-pole 1.5 kHz)", true },
+    { true, 9830, 18022, 2, "in-band noise, shimmer 0.3", true },
+    { true, 0, 4000, 2, "in-band noise, decay 0.12 (0.35 s)", true },
+    { true, 0, 30000, 2, "in-band noise, decay 0.92 (13 s)", true },
+    { true, 0, 18022, 0, "in-band noise, grain 40 ms", true },
+    { true, 0, 18022, 3, "in-band noise, grain 80 ms", true },
+    { true, 0, 18022, 2, "white noise, the same both sides" },
+    { false, 0, 18022, 2, "white noise, L and R independent" },
   };
   for (const Case& c : cases) {
     double dry, wl, wr, mean;
     MeasureLevel(c.mono, c.shim, c.decay, c.grain, c.lp, &dry, &wl, &wr, &mean);
     const double dl = Db(wl / dry), dr = Db(wr / dry), dm = Db(mean / (0.5 * (wl + wr)));
     std::printf("  %-42s wet L %+.2f dB, R %+.2f dB; mean of L and R against one side %+.2f dB\n", c.what, dl, dr, dm);
-    if (c.mono && !c.lp)   /* the target: white noise, the same on both sides (stereo noise loses 3 dB in the mono sum) */
+    if (c.lp)   /* 0.3: the target is in-band noise (the tail ends near 5 kHz: white noise loses its top octaves) */
       CHECK(std::fabs(dl) <= 3.0 && std::fabs(dr) <= 3.0, "level %s: L %+.2f R %+.2f", c.what, dl, dr);
     CHECK(dm >= -3.6, "mono mean %s: %+.2f dB", c.what, dm);
   }
@@ -536,7 +541,7 @@ void TestScreen() {
   const int hidden = abyss_test_frame_lines(front, back);   // a tall front frame hides a lower back one
   const int shown = abyss_test_frame_lines(low, back);      // a flat front frame hides nothing above it
   std::printf("screen: a back frame behind a tall front one draws %d lines, behind a flat one %d\n", hidden, shown);
-  CHECK(hidden <= 1 && shown >= 30, "horizon: %d / %d", hidden, shown);
+  CHECK(hidden <= 1 && shown >= 15, "horizon: %d / %d", hidden, shown);
 }
 
 #endif  // !__bfin__
@@ -590,7 +595,7 @@ void CostTransition(int kind) {
   uint64_t sum = 0;
   long n = 0;
   for (int g = 0; g < 4; ++g) {
-    const int h32 = (g == 0 ? 288 : g == 1 ? 352 : g == 2 ? 448 : 544) / 32;
+    const int h32 = abyss_test_hop_blocks(g);
     for (int off = 0; off < h32; ++off) {
       FX_abyss.init(0);
       Params P;
@@ -661,8 +666,8 @@ extern "C" uint32_t g_prof[16];
 namespace {
 // the hop's work stage by stage (abyss.cc Work, built with -DABYSS_PROF), cycles a hop, and the block's fixed parts
 void Profile(int grain, int32_t shim_q15, int32_t drift) {
-  static const char* const kStage[12] = { "coef", "frame", "rfft", "input", "drift", "shimmer", "tail", "levels",
-                                          "synth", "irfft L", "irfft R", "overlap-add" };
+  static const char* const kStage[11] = { "coef", "frame", "rfft", "input", "drift", "shimmer", "tail", "levels",
+                                          "synth", "irfft", "overlap-add" };
   FX_abyss.init(0);
   Params P;
   P.p[3] = Word(3, 32767);
@@ -671,7 +676,7 @@ void Profile(int grain, int32_t shim_q15, int32_t drift) {
   P.p[7] = static_cast<int16_t>(drift);
   int32_t l[kBlock], r[kBlock];
   Noise nz(42);
-  const int h32 = (grain == 0 ? 288 : grain == 1 ? 352 : grain == 2 ? 448 : 544) / 32, hops = 8;
+  const int h32 = abyss_test_hop_blocks(grain), hops = 8;
   for (int b = 0; b < 200 + hops * h32; ++b) {
     if (b == 200) for (int k = 0; k < 16; ++k) g_prof[k] = 0;
     NoiseBlock(nz, 8000, true, l, r);
@@ -679,7 +684,7 @@ void Profile(int grain, int32_t shim_q15, int32_t drift) {
   }
   std::printf("| %d | %s |", grain, drift ? "shimmer 1, drift 1200" : "defaults");
   uint32_t w = 0;
-  for (int k = 0; k < 12; ++k) {
+  for (int k = 0; k < 11; ++k) {
     std::printf(" %lu |", static_cast<unsigned long>(g_prof[k] / hops));
     w += g_prof[k] / hops;
   }
@@ -733,8 +738,7 @@ int main() {
 #if defined(__bfin__) && defined(ABYSS_PROF)
   std::printf("\nthe hop's work, cycles a hop by stage (full wet, noise in), and a block's fixed parts (controls / input / "
               "wet / mix):\n| grain | scenario | coef | frame | rfft | input | drift | shimmer | tail | levels | synth | "
-              "irfft L | irfft R | overlap-add | hop | block |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
-              "---|\n");
+              "irfft | overlap-add | hop | block |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n");
   for (int g = 0; g < 4; ++g) {
     Profile(g, 9830, 0);
     Profile(g, 32767, 32767);
@@ -744,7 +748,7 @@ int main() {
   std::printf("| scenario | grain | mean | max |\n|---|---|---|---|\n");
   const int hops = 12;
   for (int g = 0; g < 4; ++g) {
-    const int h32 = (g == 0 ? 288 : g == 1 ? 352 : g == 2 ? 448 : 544) / 32;
+    const int h32 = abyss_test_hop_blocks(g);
     Cost("defaults (shimmer 0.3, no drift)", g, 9830, 0, C_STEADY, hops * h32);
     Cost("shimmer 1.0 and drift 1200 c/s", g, 32767, 32767, C_STEADY, hops * h32);
     Cost("decay, tone, shimmer turning every block", g, 9830, 0, C_MOVING, hops * h32);

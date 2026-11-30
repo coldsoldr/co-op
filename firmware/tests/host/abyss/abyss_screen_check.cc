@@ -5,7 +5,8 @@
 //     display="none" (op1emu gate, 2026-11-30): abyss 0.1's hidden palette lines, (0, 0) to (1, 0), left a pixel at
 //     the screen's top left. The stand-in starts every node visible, as the stock does, so a group the code forgets
 //     is caught. The groups: the palette, the hop dots, the pending mark;
-//   - every raster line lies in the drawing area (x 8 .. 318, y 8 .. 150): nothing drawn at or near the origin.
+//   - every raster line lies in the drawing area (x 8 .. 318, y 8 .. 150): nothing drawn at or near the origin;
+//   - 0.3: at most 150 raster lines a frame, also with random levels every hop and every part of the picture up.
 // Exit status 1 on a failure.
 //
 // Copyright (C) 2026 coldsoldr. GPL-3.0-or-later with the OP-1 firmware permission.
@@ -30,7 +31,8 @@ struct Node {
 };
 Node g_nodes[32];
 int g_count;
-long g_draws, g_bad_draws, g_lines, g_bad_lines;
+long g_draws, g_bad_draws, g_lines, g_bad_lines, g_max_lines, g_max_worst;
+const int kCeiling = 150;                          // 0.3: raster lines a frame, at most (the owner, 2026-11-30)
 int32_t g_minx = 1 << 30, g_miny = 1 << 30, g_maxx = -(1 << 30), g_maxy = -(1 << 30);
 
 // the SVG's ids (gen_abyss_svg.py) and the groups that must never be drawn as they stand
@@ -107,21 +109,32 @@ int main() {
     if (b == 3000) p[5] = 3;                       // a grain change: pending
     if (b == 4500) p[3] = 8192;                    // mix at dry: the gauge empty
     FX_abyss.render(0, l, r, p, 64);
+    if (b >= 5000) {                               // the worst case: random levels every hop, every frame crossing
+      AbyssDisplay* d = static_cast<AbyssDisplay*>(const_cast<void*>(v.state));
+      for (int w = 0; w < 5; ++w) { s ^= s << 13; s ^= s >> 17; s ^= s << 5; d->level[w] = s; }
+      d->seq = d->seq + 1;
+    }
     if (b % 7 == 0) {
       v.slot = 0;
-      for (int k = 0; k < 4; ++k) v.knobs[k] = static_cast<int16_t>(b % 2 ? 32767 : (k * 9000));
+      const bool most = b % 2 != 0 || b >= 5000;   // decay, shimmer, mix at the top: every frame, hops, the gauge
+      for (int k = 0; k < 4; ++k) v.knobs[k] = static_cast<int16_t>(most ? 32767 : (k * 9000));
       v.words[0] = p[5];
-      v.words[1] = p[6];
+      v.words[1] = static_cast<int16_t>((b / 7) % 3);
       v.words[2] = p[7];
-      v.latches = static_cast<uint16_t>(p[8]);
-      v.live = (b / 500) % 4 != 3;                 // not live for a stretch now and then
+      v.latches = static_cast<uint16_t>(b >= 5000 ? 1 : p[8]);
+      v.live = b >= 5000 || (b / 500) % 4 != 3;    // not live for a stretch now and then
+      const long before = g_lines;
       SCREEN_abyss.update(&dummy, 33, &v);
+      const long n = g_lines - before;
+      if (n > g_max_lines) g_max_lines = n;
+      if (b >= 5000 && n > g_max_worst) g_max_worst = n;
     }
   }
-  const bool ok = g_draws > 0 && g_bad_draws == 0 && g_bad_lines == 0 && g_lines > 0;
+  const bool ok = g_draws > 0 && g_bad_draws == 0 && g_bad_lines == 0 && g_lines > 0 && g_max_lines <= kCeiling;
   std::printf("screen: %ld draws, %ld with a group the stock would show (the palette); %ld raster lines, %ld endpoints "
-              "outside x 8..318, y 8..150 (drawn x %.1f..%.1f, y %.1f..%.1f): %s\n",
+              "outside x 8..318, y 8..150 (drawn x %.1f..%.1f, y %.1f..%.1f); lines a frame: mean %ld, most %ld "
+              "(random levels, every part up: %ld; ceiling %d): %s\n",
               g_draws, g_bad_draws, g_lines, g_bad_lines, g_minx / 1024.0, g_maxx / 1024.0, g_miny / 1024.0,
-              g_maxy / 1024.0, ok ? "ok" : "FAILED");
+              g_maxy / 1024.0, g_draws ? g_lines / g_draws : 0, g_max_lines, g_max_worst, kCeiling, ok ? "ok" : "FAILED");
   return ok ? 0 : 1;
 }
