@@ -1,0 +1,19 @@
+# TRACE
+
+*Five envelope followers derived from live audio*
+
+Five envelope followers derived from live audio.
+
+## Who made it
+
+TRACE is by ESC_CODE ([VolkerJunginger/OP-1](https://github.com/VolkerJunginger/OP-1), GPL-3.0-only).
+
+## Get it
+
+It needs opus 2.58, on the original OP-1. Download it from [its page](https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many) and follow the install steps there. co-op lists it for reference and hosts no copy.
+
+## Links
+
+- [Download and install](https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many)
+- [Source](https://github.com/VolkerJunginger/OP-1)
+- [Its README](https://github.com/VolkerJunginger/OP-1/blob/main/One-To-Many/README.md)

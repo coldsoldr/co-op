@@ -943,16 +943,40 @@
       "draft": true
     },
     {
+      "id": "crossword",
+      "added": "2026-11-24",
+      "source": "https://displayname808hub.github.io/web/crossword/",
+      "draft": false
+    },
+    {
       "id": "opus.mouse",
       "added": "2026-11-24",
       "draft": false,
       "source": "https://github.com/LizardMan245/opus"
     },
     {
-      "id": "crossword",
-      "added": "2026-11-24",
-      "source": "https://displayname808hub.github.io/web/crossword/",
-      "draft": false
+      "id": "tangle",
+      "added": "2026-11-29",
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "draft": true
+    },
+    {
+      "id": "tilt",
+      "added": "2026-11-29",
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "draft": true
+    },
+    {
+      "id": "trace",
+      "added": "2026-11-29",
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "draft": true
+    },
+    {
+      "id": "twist",
+      "added": "2026-11-29",
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "draft": true
     }
   ]
 }
