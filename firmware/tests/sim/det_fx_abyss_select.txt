@@ -1,11 +1,12 @@
 # det_fx_select.txt for abyss alone on the NAND: select it at the synth position through the stock FX list (synth
 # page, key 3 = FX page, shift + 3 = the FX list, alphabetical with the plugin sorted in: abyss (row 0), cwo, delay,
 # grid, nitro, phone, punch, spring; `ccw 96` to the top picks it), the list left open 2.5 s for a screenshot of it.
-# Then a chord held while fn + blue moves the grain to 100 ms (a grain change with audio playing: the pending mark,
-# the tail restarts), two shorter chords at 100 ms, and an orange click (freeze: the star, the tail holds), the page
+# Then a chord held while fn + blue moves the grain to the last step (80 ms since 0.3; a grain change with audio
+# playing: the pending mark, the tail restarts), two shorter chords at that grain, and an orange click (freeze: the
+# star, the tail holds), the page
 # left on abyss's screen. Guest-timed events; the screenshots are wall-timed (`wait` is wall time from the start) and
 # land around and after the chords: read each against the stats.
-# Expected: plugins seen 1 loaded 1 failed 0, no fault; fscr_built 1; fxctl p0 rendering, 3/0/0/1 (grain 100 ms,
+# Expected: plugins seen 1 loaded 1 failed 0, no fault; fscr_built 1; fxctl p0 rendering, 3/0/0/1 (grain 80 ms,
 # interval oct, drift 0, frozen); turns 1, latches 1; the cost line's fx1_plugin (emulator figures).
 accel 64 -64 512
 wait-frames 1 300000
