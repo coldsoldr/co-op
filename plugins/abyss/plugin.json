@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "abyss",
+  "name": "abyss",
+  "builds": [
+    {
+      "firmware": "op1/coop",
+      "file": "abyss.coop",
+      "version": "0.3",
+      "requires": "coop e10",
+      "source": "https://github.com/coldsoldr/co-op/tree/main/firmware/plugins/abyss"
+    }
+  ],
+  "kind": "fx",
+  "author": "coldsoldr",
+  "description": "A spectral reverb: the tail is held per frequency and played back with random phase, with shimmer, drift and a freeze.",
+  "license": "GPL-3.0-or-later",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "credits": "Inspired by Geraint Luff's Atlantis reverb (from its description). Half-rate filters from Mutable Instruments Clouds, by Émilie Gillet (MIT)",
+  "tags": [
+    "effect",
+    "reverb",
+    "spectral",
+    "shimmer"
+  ]
+}

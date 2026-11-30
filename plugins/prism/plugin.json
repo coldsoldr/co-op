@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "prism",
+  "name": "prism",
+  "builds": [
+    {
+      "firmware": "op1/coop",
+      "file": "prism.coop",
+      "version": "0.2",
+      "requires": "coop e10",
+      "source": "https://github.com/coldsoldr/co-op/tree/main/firmware/plugins/prism"
+    }
+  ],
+  "kind": "fx",
+  "author": "coldsoldr",
+  "description": "A spectral delay: the sound split into 24 bands, each with its own delay time and feedback, with tempo sync and a freeze.",
+  "license": "GPL-3.0-or-later",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "credits": "Half-rate filters from Mutable Instruments Clouds and the soft limit from Rings, by Émilie Gillet (MIT)",
+  "tags": [
+    "effect",
+    "delay",
+    "spectral",
+    "tempo-sync"
+  ]
+}
