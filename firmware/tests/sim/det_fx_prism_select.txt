@@ -1,0 +1,59 @@
+# det_fx_select.txt for prism alone on the NAND: select it at the synth position through the stock FX list (synth
+# page, key 3 = FX page, shift + 3 = the FX list, alphabetical with the plugin sorted in: cwo, delay, grid, nitro,
+# phone, prism (row 5), punch, spring; `ccw 96` to the top, then `cw 40`, 8 encoder steps a row), then a chord and two
+# shorter ones, the page left on prism's screen. Guest-timed events; the screenshots are wall-timed (`wait` is wall
+# time from the start) and land around and after the chords: read each against the stats.
+# Expected: plugins seen 1 loaded 1 failed 0, no fault; fxctl p0 rendering at the defaults 0/0/9830/0; the cost
+# line's fx1_plugin (emulator figures); fscr_built 1.
+accel 64 -64 512
+wait-frames 1 300000
+at 26000
+tap synth 200
+at 27500
+tap t3 200
+at 29000
+press shift
+at 29200
+tap t3 200
+at 29700
+release shift
+at 31000
+turn enc1 ccw 96
+at 33200
+turn enc1 cw 40
+at 35500
+tap seq 200
+at 36500
+tap synth 200
+at 38000
+press c4
+press e4
+press g4
+at 40000
+release c4
+release e4
+release g4
+at 42000
+press d4
+at 42300
+release d4
+at 44000
+press a4
+press c5
+at 44400
+release a4
+release c5
+wait 36000
+screenshot /root/op1emu-work/prism_a.ppm
+wait 3000
+screenshot /root/op1emu-work/prism_b.ppm
+wait 3000
+screenshot /root/op1emu-work/prism_c.ppm
+wait 3000
+screenshot /root/op1emu-work/prism_d.ppm
+wait 3000
+screenshot /root/op1emu-work/prism_e.ppm
+wait 3000
+screenshot /root/op1emu-work/prism_f.ppm
+wait 9000
+quit

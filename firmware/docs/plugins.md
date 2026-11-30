@@ -1284,3 +1284,37 @@ built-in policy), and e12's. Build tag `e13`.
 
 **Gate** (op1emu; the table is in `docs/device-tests.md` "e13") [C op1emu]. op1emu has no caches and no SDRAM
 timing: **it cannot show the speed difference between the policies**; that is the device test.
+
+## abyss and prism (2026-11-30): two FFT effects on a shared spectral kernel
+
+- **The kernel** is `plugins/shared/spectral` (README: API, formats, precision, cycles). It is an in-place int16
+  real FFT and inverse, N 256-4096, with block floating point.
+  - Bins are in bit-reversed slot order, so there is no reordering pass.
+  - A resumable job slices one transform over any number of blocks, giving the same bits for every slicing.
+  - Simulator cycles: 9.9 k for N 512, 32.4 k for N 2048, 62.7 k for N 4096.
+  - The round trip keeps 55-62 dB on noise. That is under the 70 dB first aimed for, which would need 32-bit stages
+    at 2x the cost.
+  - Plugins list `../shared/spectral/{spectral.c, spectral_tables.c, spectral_bfin.S}`.
+- `plugins/Makefile` hands pack.py `../plugins/<id>`, so `make -C plugins` builds the plugins with `../shared`
+  sources again.
+- **abyss 0.2** is a spectral reverb in the style of Geraint Luff's Atlantis (from its description only).
+  - A per-bin tail decays at the knob's RT60 and is resynthesised with random phase for L and R.
+  - Grains are 50-100 ms, with shimmer by an interval, drift and freeze.
+  - Screen A, Waterfall: lines only, with horizon hidden-line removal.
+  - Scratch 54,816 bytes.
+- **prism 0.2** is a band-split spectral delay.
+  - It has 24 bands with their own times (shape × pattern around the base, or tempo divisions with sync) and feedback
+    (damp takes more off the highs).
+  - The int8 spectral store holds 2.2 s.
+  - Screen C, Sonar.
+  - Scratch 110,272 bytes.
+- **Cost and gates:** the cycles and the op1emu gates (`tests/sim/det_fx_abyss*.txt`, `det_fx_prism*.txt`) are in
+  `docs/device-tests.md` "abyss 0.2 ... prism 0.2". The device test is pending.
+- **Opus:** both are also built for Opus 2 as single `.opmod` files (op1-plugins 2.3.0, `tools/sync_coop.py --only`).
+- **Fixed values:**
+  - abyss: low cut 100 Hz, width full, level 0 dB. The release in the first control plan was dropped, because there
+    is no envelope for it to act on.
+  - prism: 24 bands, width full, level 0 dB.
+- **Open:** hidden palette groups. A screen whose SVG has a `display="none"` palette group must hide it with
+  `coop_scr_visible`, or the stock draws it: a stray pixel at the top left. abyss 0.1 showed it, and so does cs_hall's
+  screen in the gate screenshots. cs_hall is not fixed yet.

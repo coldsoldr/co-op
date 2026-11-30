@@ -1,0 +1,223 @@
+# abyss 0.3 gate (plugins/abyss/README.md "Gate plan"): det_fx_cs_hall.txt's walk through the five effect positions
+# with abyss alone on the NAND, its controls in place of cs_hall's, the same timing. The stock FX list is alphabetical
+# with the plugin sorted in: "abyss" sorts first (row 0, before cwo), so `ccw 96` picks it; FX 2's list is the eight
+# stock types then the plugin: `cw 6` as cs_hall. Guest-timed; `turn ENC cw 2` = one detent (1024).
+# abyss's controls: fn + blue grain (word 5, steps 40 / 50 / 64 / 80 ms since 0.3, 0.1's 50 / 64 / 80 / 100: the same
+# indexes; default 2, no wrap: clamps), white click interval (word 6, steps oct / 5th / oct+5, wraps), fn + white drift
+# (word 7, continuous, default 0, 328 a coarse detent; shift + fn + white fine, 20 / 21), orange click freeze (latch
+# bit 0). Green click is undeclared.
+# Expected words 5/6/7/latch per position (stats line fxctl, pN=blocks i inits:w5/w6/w7/latch), from the defaults
+# 2/0/0/0:
+#  p0 synth FX 1: a chord held while fn + blue 1 up (grain 80 ms: a grain change with audio playing, the tail
+#     restarts), released; fn + white 4 up (drift 1312), shift + fn + white 1 fine up (1332 or 1333), white click
+#     (interval 5th), two notes (shimmer by a fifth, drifting), green click (undeclared: ignored), orange click
+#     (freeze on)                          -> 3/1/1332/0 at the end (the drum visit restarts the effect: latch cleared)
+#  p3 instrument FX 2: fn + blue 2 down (grain 40 ms), orange twice (freeze on, off), white click twice (oct+5), a
+#     blue push with shift pressed before its release (cancelled)                       -> 0/2/0/0
+#  p2 master FX 1: fn + white 10 up (drift 3280), orange (freeze on)                    -> 2/0/3280/1
+#  p4 master FX 2: fn + blue 1 down (grain 50 ms), white click (5th)                    -> 1/1/0/0
+#  p1 drum FX 1: fn + blue 2 up (80 ms, the second detent clamped at the last step), fn + white 1 up (328)
+#                                                                                       -> 3/0/328/0
+# The p0 freeze (45 s) holds the first chord's tail until the drum visit (81.5 s) restarts the synth effect, so p3 and
+# the master positions get audio from it; p2 freezes that tail at 72 s and holds it to the end (p4 plays it). Then a
+# synth chord and drum keys through it (the synth at 80 ms, interval 5th, drift 1332), the page left on the drum's FX
+# page (abyss's screen) for the end screenshot.
+# Stats: plugins seen 1 loaded 1 failed 0, no fault; fxctl as above (turns 21, fine 1, clicks 4, latches 4, ignored 1,
+# cancelled 1); the cost line's fx1_plugin / s2_instr / s2_master (emulator figures).
+accel 64 -64 512
+wait-frames 1 300000
+at 26000
+tap synth 200
+at 27500
+tap t3 200
+at 29000
+press shift
+at 29200
+tap t3 200
+at 29700
+release shift
+at 31000
+turn enc1 ccw 96
+at 34000
+tap seq 200
+at 35000
+tap synth 200
+at 36000
+tap t3 200
+at 37000
+tap t3 200
+at 37800
+press c4
+press e4
+press g4
+at 38300
+press help
+at 38600
+turn enc1 cw 2
+at 39000
+release help
+at 39600
+release c4
+release e4
+release g4
+at 40000
+press help
+at 40300
+turn enc3 cw 8
+at 40700
+press shift
+at 41000
+turn enc3 cw 2
+at 41400
+release help
+at 41600
+release shift
+at 42200
+tap enc3 200
+at 43000
+press c4
+press g4
+at 43800
+release c4
+release g4
+at 44200
+tap enc2 200
+at 45000
+tap enc4 200
+at 46500
+tap drop 200
+at 48000
+press shift
+at 48200
+turn enc1 cw 6
+at 48800
+release shift
+at 49500
+tap enc1 200
+at 51000
+tap t3 200
+at 52500
+press help
+at 52800
+turn enc1 ccw 4
+at 53300
+release help
+at 54000
+tap enc4 200
+at 54800
+tap enc4 200
+at 55400
+tap enc3 200
+at 55900
+tap enc3 200
+at 56400
+press enc1
+at 56600
+press shift
+at 56800
+release enc1
+at 57000
+release shift
+at 58000
+tap lift 200
+at 59000
+tap mixer 200
+at 60500
+tap t3 200
+at 62000
+press shift
+at 62200
+tap t3 200
+at 62700
+release shift
+at 64000
+turn enc1 ccw 96
+at 67000
+tap seq 200
+at 68000
+tap mixer 200
+at 69000
+tap t3 200
+at 69800
+tap t3 200
+at 70500
+press help
+at 70800
+turn enc3 cw 20
+at 71500
+release help
+at 72000
+tap enc4 200
+at 73000
+tap drop 200
+at 74500
+press shift
+at 74700
+turn enc1 cw 6
+at 75300
+release shift
+at 76000
+tap enc1 200
+at 77500
+tap t3 200
+at 79000
+press help
+at 79300
+turn enc1 ccw 2
+at 79700
+release help
+at 80000
+tap enc3 200
+at 80500
+tap lift 200
+at 81500
+tap drum 200
+at 83000
+tap t3 200
+at 84500
+press shift
+at 84700
+tap t3 200
+at 85200
+release shift
+at 86500
+turn enc1 ccw 96
+at 89500
+tap seq 200
+at 90500
+tap drum 200
+at 91500
+tap t3 200
+at 92200
+tap t3 200
+at 93000
+press help
+at 93300
+turn enc1 cw 4
+at 93700
+turn enc3 cw 2
+at 94100
+release help
+at 95500
+tap synth 200
+at 96500
+press c4
+press e4
+press g4
+at 98500
+release c4
+release e4
+release g4
+at 99500
+tap drum 200
+at 100500
+press c4
+at 101000
+release c4
+press d4
+at 101500
+release d4
+wait 140000
+screenshot /root/op1emu-work/abyss_end.ppm
+wait 3000
+quit

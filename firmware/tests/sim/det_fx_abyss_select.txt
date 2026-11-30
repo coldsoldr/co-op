@@ -1,0 +1,74 @@
+# det_fx_select.txt for abyss alone on the NAND: select it at the synth position through the stock FX list (synth
+# page, key 3 = FX page, shift + 3 = the FX list, alphabetical with the plugin sorted in: abyss (row 0), cwo, delay,
+# grid, nitro, phone, punch, spring; `ccw 96` to the top picks it), the list left open 2.5 s for a screenshot of it.
+# Then a chord held while fn + blue moves the grain to the last step (80 ms since 0.3; a grain change with audio
+# playing: the pending mark, the tail restarts), two shorter chords at that grain, and an orange click (freeze: the
+# star, the tail holds), the page
+# left on abyss's screen. Guest-timed events; the screenshots are wall-timed (`wait` is wall time from the start) and
+# land around and after the chords: read each against the stats.
+# Expected: plugins seen 1 loaded 1 failed 0, no fault; fscr_built 1; fxctl p0 rendering, 3/0/0/1 (grain 80 ms,
+# interval oct, drift 0, frozen); turns 1, latches 1; the cost line's fx1_plugin (emulator figures).
+accel 64 -64 512
+wait-frames 1 300000
+at 26000
+tap synth 200
+at 27500
+tap t3 200
+at 29000
+press shift
+at 29200
+tap t3 200
+at 29700
+release shift
+at 31000
+turn enc1 ccw 96
+at 35500
+tap seq 200
+at 36500
+tap synth 200
+at 37500
+press c4
+press e4
+press g4
+at 38500
+press help
+at 38800
+turn enc1 cw 2
+at 39200
+release help
+at 41000
+release c4
+release e4
+release g4
+at 42500
+press d4
+press a4
+at 43000
+release d4
+release a4
+at 44500
+press a4
+press c5
+at 45000
+release a4
+release c5
+at 46000
+tap enc4 200
+wait 34000
+screenshot /root/op1emu-work/abyss_a.ppm
+wait 4000
+screenshot /root/op1emu-work/abyss_b.ppm
+wait 3000
+screenshot /root/op1emu-work/abyss_c.ppm
+wait 3000
+screenshot /root/op1emu-work/abyss_d.ppm
+wait 3000
+screenshot /root/op1emu-work/abyss_e.ppm
+wait 3000
+screenshot /root/op1emu-work/abyss_f.ppm
+wait 3000
+screenshot /root/op1emu-work/abyss_g.ppm
+wait 4000
+screenshot /root/op1emu-work/abyss_h.ppm
+wait 6000
+quit

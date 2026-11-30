@@ -4006,3 +4006,144 @@ script says.
 - Still to do on the device: the power cycle (strip settings back after a restart), the four-tape cost with crackles
   listened for, FX 2 sends with a slot-2 plugin, a heavy T4 coming back after strip off, the release flavour.
 
+## abyss 0.2 (spectral reverb) and prism 0.2 (spectral delay): the first FFT effects — device test (pending, 2026-11-30)
+
+What they are (`plugins/abyss/README.md`, `plugins/prism/README.md`, the kernel `plugins/shared/spectral/README.md`):
+both take the mono sum through the half-band path to 22.05 kHz and run an STFT on the shared int16 block-floating-point
+FFT, whose work is sliced evenly over the blocks of a hop.
+- **abyss** keeps a per-bin tail that decays at the decay knob's RT60 (highs faster above the tone corner) and
+  resynthesises it with random phase, independently for L and R. Grains are 50 / 64 / 80 / 100 ms; the 100 ms grain uses
+  FFT 4096, the others 2048. Shimmer lifts energy by the interval each hop. Screen: design A, Waterfall.
+- **prism** is FFT 512 with a hop of 256 (11.6 ms). It has 24 log-spaced bands, each with its own delay time (whole hops,
+  up to 2.2 s) and feedback, stored as int8 with an exponent per band. Even bands go left, odd bands right. The first
+  echo can't come before 34.8 ms, the STFT's own latency. Screen: design C, Sonar.
+
+**Controls:**
+
+| plugin | turns | words 5-7 and the latch |
+|---|---|---|
+| abyss | decay 0.2-20 s, tone, shimmer, mix | grain (fn + blue: 50 / 64 / 80 / 100 ms), interval (white click: oct / 5th / oct+5), drift (fn + white, fine on shift + fn), freeze (orange click) |
+| prism | time 10 ms-2 s, shape, feedback 0-95 %, mix | sync (blue click: time becomes 1/32 ... 1 bar of the tempo), pattern (fn + green: ramp / arch / zigzag / random), damp (fn + white, fine), freeze (orange click) |
+
+**The files:**
+- `abyss.coop` 0.2: 38,572 bytes, sha256 `26d7e49de0720cfd2a271178654f0a1ae678d9b11a6be99b7b346af1b4a5cfd9`, scratch 54,816.
+- `prism.coop` 0.2: 35,260 bytes, sha256 `676c74eb2b2353108a9466ec527103a20622ee0e328713af4bdc61d5daa45916`, scratch 110,272.
+- Copies of both are in Downloads, with the Opus 2 builds `abyss.opmod` and `prism.opmod` (op1-plugins 256d5d9, 2.3.0).
+
+**What was tested:**
+- [C host, GNU simulator] `make -C tests/host/spectral`, `tests/host/abyss` and `tests/host/prism`, with `sim` for each:
+  - every test passes;
+  - the Blackfin builds are bit-identical to the host C.
+- abyss host results:
+  - decay within 1 % of the knob;
+  - mono mean -3.0 dB;
+  - freeze holds within 0.13 dB;
+  - grain changes make no click;
+  - the screen's palette is hidden at every draw.
+- prism host results:
+  - band times within a hop;
+  - each repeat within 0.4 dB of its feedback;
+  - stable at 95 % feedback and frozen;
+  - mono mean -3.0 dB.
+- Simulator cycles, whole render, mean / max a block:
+  - abyss: 18.0-24.6 k / 23.8-38.1 k across the grains, grain change 40.1 k, idle 0.6 k;
+  - prism 0.2: 18.6 k / 22.5 k at the defaults, 24.7 k worst, idle 1.1 k.
+- [C op1emu, e17b core, one run at a time] `tests/sim/det_fx_abyss.txt` / `_select.txt` (abyss 0.1; 0.2 changes only
+  the screen) and `det_fx_prism.txt` / `_select.txt` (prism 0.2):
+  - both load: `plugins seen 1 loaded 1 failed 0`, no fault, `cb_over 0`, `slow count 0`;
+  - every fxctl word is as each scenario's header predicts.
+
+  | run | result |
+  |---|---|
+  | abyss, five positions | `p0=36861i2:3/1/1332/0 p1=19105i2:3/0/328/0 p2=36746i1:2/0/3280/1 p3=46821i1:0/2/0/0 p4=28559i1:1/1/0/0`; `s2_instr=14261/30123 s2_master=20222/26173 fx1_plugin=13737/38136` (the max is the grain change under a held chord); `plugmem used 35672 ... fxbuf 54816` |
+  | abyss select | `fx1_plugin=14708/34276` |
+  | prism 0.2, five positions | `p0=37578i2:1/3/8498/0 p1=52210i2:1/1/9850/0 p2=72236i2:1/1/9830/1 p3=83690i1:0/2/10486/0 p4=64050i1:0/1/9174/0`; `s2_instr=4317/23034 s2_master=4377/22572 fx1_plugin=3710/23355`. prism 0.1 peaked at 39.6 k when echoes arrived after silence; 0.2's credit holds a full hop. |
+  | prism select | `fx1_plugin=9529/22444`; `plugmem used 27008 ... fxbuf 110272` |
+
+  The screenshots show both screens live.
+
+Not shown in op1emu [I]:
+- how they sound;
+- the device's cost, which is usually 10-35 % above these figures, so expect abyss at the 100 ms grain near 50 k in its worst block;
+- the screens' GUI-thread time (abyss draws about 500 raster lines a frame);
+- the FFT's rounding on hardware, which was checked only in the simulator.
+
+**What to do** (the OP-1 on the current dev core):
+1. Install `abyss.coop` and `prism.coop` with the librarian and power-cycle. It must boot to the tape. Read the stats
+   (`python firmware\tools\coop_usb.py stats`, not in disk mode): `plugins ... loaded` includes both, `failed 0`, and
+   there is no `plugfile` line.
+2. **abyss** at synth FX 1, mix up:
+   - Play chords: a smooth, washy tail.
+   - Decay from short to 20 s.
+   - Tone dark to bright.
+   - Shimmer up: the tail climbs an octave. A white click changes the interval to a fifth, then octave + fifth.
+   - fn + blue through the four grains: about 30 ms of the pending dots, then the new grain with no click.
+   - fn + white drift up: the tail smears in pitch.
+   - Orange click: freeze. The tail holds and new notes don't enter it.
+   - Listen for crackle, zipper noise or a metallic edge.
+3. **prism** at synth FX 1:
+   - Hits and short notes: echoes split by band.
+   - Shape both ways, and pattern through ramp / arch / zigzag / random: the outline on screen changes and the echoes
+     scatter in time.
+   - Feedback to 95 %: long, stable repeats that decay.
+   - fn + white damp: highs fade faster.
+   - Blue click: sync. Echoes land on the tempo's divisions; change the tempo and they follow.
+   - Orange click: freeze.
+   - Time sweeps: no clicks.
+4. Both at drum FX 1, FX 2 and the master once. Then read the stats: the `cost` line's `fx1_plugin`, `s2_instr` and
+   `s2_master` (avg/max). abyss at the 100 ms grain and prism with all four knobs moving are the heavy cases.
+5. Opus 2 (op1-plugins 2.3.0): copy `abyss.opmod` and `prism.opmod` into the disk's `mods` folder beside the others
+   and restart. Both must appear in the effect list, play, and draw their screens. Opus gives each three position
+   buffers: about 164 KB for abyss and 331 KB for prism.
+
+**If something is wrong:** remove the files with the librarian. Nothing here touches the firmware.
+
+Result: (pending)
+
+**Device, 2026-11-30 (the owner, Opus 2, op1-plugins 2.3.0)** [C device]:
+- **prism** works nicely.
+- **abyss 0.2** was too much. The owner saw crackles and dropouts, a sluggish UI and screen, and it would not load or it
+  crashed.
+- No figures yet:
+  - the coop stats channel is not there under Opus;
+  - Opus's "audio: worst N" for the plugin and the crash log in the disk's `logs` folder were not read.
+
+**abyss 0.3, the light build** (7bf5c1c, `plugins/abyss/README.md`). The owner chose the lightest option:
+- the tail at 11.025 kHz, so the wet ends near 5 kHz;
+- one 1024-point FFT at 50 % overlap for every grain: 40 / 50 / 64 / 80 ms, default 64;
+- one inverse a hop;
+- tone 1-5 kHz;
+- a screen of at most 150 raster lines (0.2: about 500).
+
+The rebuild also fixed:
+- a namespace const initialised by a call. It became a `.ctors` entry that never runs in a plugin. `pack.py` does not
+  refuse `.ctors`: open.
+- an unaligned word store in the half-band interpolator's assembly (exception 0x24 in the simulator; 0.2's buffers
+  happened to be aligned).
+
+The files:
+- `abyss.coop` 0.3: 41,180 bytes, sha256 `8d8ffe9a9a935b8184c2369ee1fdab0fcc33f8319cbb3b9beaccf152a676355c`, scratch 19,488.
+- `abyss.opmod` 2.3.1: op1-plugins 7bd72a4, sha256 `7162d035535457ab70715679969231b21d86d1034a358fb999be863444cdee4d`.
+- Both are in Downloads.
+
+**Simulator**, mean 5.2-9.1 k a block, no block over 12 k:
+- The 40 ms grain is 8.1-9.1 k, over the 8 k aimed for.
+- 0.2 was 18-28 k, with blocks up to 40 k.
+
+**op1emu** [C op1emu, e17b core]:
+- `det_fx_abyss_select`: `fx1_plugin=4789/10701` (0.1: 14708/34276).
+- `det_fx_abyss`:
+  - every fxctl word as before, `p0=36861i2:3/1/1332/0 ... p4=52679i1:1/1/0/0`;
+  - `s2_instr=4331/11521 s2_master=7287/10516 fx1_plugin=3395/10702`;
+  - `plugmem used 36776 ... fxbuf 19488`.
+- Both runs: no fault, `cb_over 0`, `slow count 0`.
+- The screenshots show the lighter Waterfall, and the top-left stray pixel is gone.
+
+**To do:**
+1. Put `abyss.opmod` 2.3.1 and `prism.opmod` 2.3.1 in the `mods` folder.
+2. Play abyss at its heaviest: the 40 ms grain, shimmer and drift up, chords, with an engine beside it. Listen for
+   crackles, and check whether the UI keeps up.
+3. Read abyss's "audio: worst N" in the mods list (orange push on its row, developer mode).
+4. If 0.2 left a crash log in `logs`, read it with `plugin-kit/tools/crashlog.py`.
+
+Result: (pending)
