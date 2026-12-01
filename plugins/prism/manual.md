@@ -19,6 +19,7 @@ dry signal stays at the full rate.
 
 ## Before you start
 
+- **On opus:** Opus 2 with core 2.31 or later; see On opus, below.
 - An original OP-1 (the 2011 model) running **coop e10** or later. There is
   no hundekraft build.
 - Install it from co-op's Plugins tab over USB, with coop chosen in
@@ -48,6 +49,23 @@ list shows it as **prism**. fn is Help held.
   them. It isn't saved, and it switches off whenever the effect restarts.
 - The first echo can't come sooner than about 35 ms, the analysis's own
   delay. Below that, time sets the gap between later repeats.
+
+## On opus
+
+`prism.opmod` is the coop build ported to Opus 2 by coldsoldr's
+[op1-plugins](https://github.com/coldsoldr/op1-plugins): the same sound,
+screen and controls. It needs Opus 2 with core 2.31 or later.
+
+- Download `prism.opmod` from op1-plugins'
+  [2.3.1 release](https://github.com/coldsoldr/op1-plugins/releases/tag/v2.3.1),
+  copy it into the `mods` folder of the OP-1's disk (disk mode: shift + COM,
+  then T3), eject and restart. It is a single file only; it isn't in
+  `cs_fx.opmod`.
+- Pick it from the effect list (shift + T3) on a synth or drum sound, or on
+  the master in the mixer. Opus has no FX 2 slot for it.
+- The controls are the ones above, with **fn** being Opus's FN key.
+- At the synth and the drum it runs in mono (Opus's instrument sound is
+  mono); its stereo is heard on the master.
 
 ## On screen
 

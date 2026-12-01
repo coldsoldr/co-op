@@ -987,6 +987,18 @@
       "id": "prism",
       "added": "2026-11-30",
       "draft": false
+    },
+    {
+      "id": "fxrack",
+      "added": "2026-12-01",
+      "draft": false,
+      "source": "https://github.com/VolkerJunginger/OP-1"
+    },
+    {
+      "id": "sync",
+      "added": "2026-12-01",
+      "draft": false,
+      "source": "https://github.com/VolkerJunginger/OP-1"
     }
   ]
 }
