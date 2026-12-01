@@ -72,7 +72,7 @@ test('explains how to submit a plugin, per firmware, and copies the prompt', asy
   await expect(op1r.getByRole('link', { name: 'Offer your plugin in an issue' })).toHaveAttribute('href', /firmware=op1r$/);
 
   await page.getByRole('button', { name: 'Back to plugins' }).click();
-  await expect(page.locator('#panel-plugins article')).toHaveCount(16);
+  await expect(page.locator('#panel-plugins article')).toHaveCount(18);
   await expect(page.getByRole('button', { name: 'Submit a plugin' })).toBeFocused();
 });
 
@@ -87,7 +87,7 @@ test('groups plugins by author, closed at first and open for a search, closable 
   await page.getByRole('tab', { name: 'Plugins' }).click();
 
   const someone = page.getByRole('button', { name: /^someone else/ });
-  await expect(page.getByRole('button', { name: /^coldsoldr/ })).toContainText('15 plugins');
+  await expect(page.getByRole('button', { name: /^coldsoldr/ })).toContainText('17 plugins');
   await expect(someone).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#panel-plugins article')).toHaveCount(0);
 
@@ -345,8 +345,8 @@ test('auditions a synth patch on the OP-1 and puts the sound back', async ({ pag
 test('lists the seed plugins and filters them', async ({ page }) => {
   await page.goto('./');
   await openPlugins(page);
-  await expect(page.getByRole('status').filter({ hasText: '16 plugins' })).toBeVisible();
-  await expect(page.locator('#panel-plugins article')).toHaveCount(16);
+  await expect(page.getByRole('status').filter({ hasText: '18 plugins' })).toBeVisible();
+  await expect(page.locator('#panel-plugins article')).toHaveCount(18);
   for (const name of seedNames) await expect(page.getByRole('article', { name, exact: true })).toBeVisible();
 
   const rings = page.getByRole('article', { name: 'rings', exact: true });
@@ -366,11 +366,11 @@ test('lists the seed plugins and filters them', async ({ page }) => {
   await page.getByLabel('Kind').selectOption('synth');
   await expect(page.locator('#panel-plugins article')).toHaveCount(2);
   await expect(rings).toBeVisible();
-  await expect(page.getByRole('status').filter({ hasText: '2 of 16 plugins' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: '2 of 18 plugins' })).toBeVisible();
   await page.getByLabel('Kind').selectOption('feature');
   await expect(page.locator('#panel-plugins article')).toHaveCount(3);
   await page.getByLabel('Kind').selectOption('fx');
-  await expect(page.locator('#panel-plugins article')).toHaveCount(11);
+  await expect(page.locator('#panel-plugins article')).toHaveCount(13);
   await page.getByRole('searchbox', { name: 'Search plugins' }).fill('tape');
   await expect(page.locator('#panel-plugins article')).toHaveCount(2);
   await page.getByRole('searchbox', { name: 'Search plugins' }).fill('no such plugin');
