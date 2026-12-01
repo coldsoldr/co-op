@@ -9,6 +9,13 @@
       "version": "0.3",
       "requires": "coop e10",
       "source": "https://github.com/coldsoldr/co-op/tree/main/firmware/plugins/abyss"
+    },
+    {
+      "firmware": "op1/opus",
+      "link": "https://github.com/coldsoldr/op1-plugins/releases/tag/v2.3.1",
+      "version": "2.3.1",
+      "requires": "opus core 2.31",
+      "source": "https://github.com/coldsoldr/op1-plugins"
     }
   ],
   "kind": "fx",
