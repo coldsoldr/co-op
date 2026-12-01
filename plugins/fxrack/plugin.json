@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "fxrack",
+  "name": "FX RACK",
+  "firmware": "op1/opus",
+  "kind": "fx",
+  "author": "ESC_CODE",
+  "description": "Turns a synth slot into a live effects rack. Pick an input (mic, line, radio, USB, a Link Audio stream from Live, or one of the other tape tracks), run it through an effect insert of your choice and then the native synth effect, and record the result as a mono WAV. With SYNC it can send the processed signal back to Live.",
+  "license": "GPL-3.0-only",
+  "link": "https://volkerjunginger.github.io/OP-1/sync.html",
+  "version": "1.1.2",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/VolkerJunginger/OP-1/tree/main/SYNC",
+  "requires": "opus core 2.58",
+  "credits": "Plays the effects installed on the OP-1; each effect belongs to its own developer",
+  "tags": [
+    "fx",
+    "effect",
+    "input",
+    "recorder",
+    "link-audio",
+    "opus"
+  ]
+}
