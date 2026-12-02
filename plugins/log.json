@@ -999,6 +999,18 @@
       "added": "2026-12-01",
       "draft": false,
       "source": "https://github.com/VolkerJunginger/OP-1"
+    },
+    {
+      "id": "opus.countin",
+      "added": "2026-12-02",
+      "draft": false,
+      "source": "https://github.com/LizardMan245/opus"
+    },
+    {
+      "id": "opus.projects",
+      "added": "2026-12-02",
+      "draft": false,
+      "source": "https://github.com/LizardMan245/opus"
     }
   ]
 }
