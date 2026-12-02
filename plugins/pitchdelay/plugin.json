@@ -26,12 +26,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/a712139876caf9378e521af96e8e77554778a9d9/data/plugins/pitch_delay.op1p",
-      "sha256": "17f22b3b795913c8d79ea7013b7e15032dce7230455765339191c7704fb54ab3",
-      "sizeBytes": 15651,
-      "version": "77",
-      "requires": "op1r 77",
-      "source": "https://github.com/pcppcp/op1r-src/tree/c11ba23bbbd273ee7d5137457a7c45add05afb06/synth_sdk/plugins/pitchdelay",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/c51992e9f224c0d057bbc272cc069bb0b002886c/data/plugins/pitch_delay.op1p",
+      "sha256": "c7fcc2a09ecb28eb4bb10939a00c8a99c1c75f5c28f026de233ac6f0d1eb4f1b",
+      "sizeBytes": 39157,
+      "version": "78",
+      "requires": "op1r 78",
+      "source": "https://github.com/pcppcp/op1r-src/tree/9ae096dabacc0de57f6af4d2fe3d3c0cd47832a1/synth_sdk/plugins/pitchdelay",
       "savedName": "pitch delay"
     }
   ]
