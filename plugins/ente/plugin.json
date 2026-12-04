@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/c51992e9f224c0d057bbc272cc069bb0b002886c/data/plugins/ente.op1p",
-      "sha256": "6f90f838fc1ddcca95dcca61fa8e201416d295edd60bf11c8471acc437dcff5d",
-      "sizeBytes": 13292,
-      "version": "78",
-      "requires": "op1r 78",
-      "source": "https://github.com/pcppcp/op1r-src/tree/9ae096dabacc0de57f6af4d2fe3d3c0cd47832a1/synth_sdk/plugins/ente",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/ente.op1p",
+      "sha256": "95bfb49b2877585c634fc733a59dbda21e42c0e127936a544fcb8982e55b61fa",
+      "sizeBytes": 13379,
+      "version": "80",
+      "requires": "op1r 80",
+      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/ente",
       "savedName": "ente"
     }
   ]

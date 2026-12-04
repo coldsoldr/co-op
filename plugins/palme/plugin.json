@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/c51992e9f224c0d057bbc272cc069bb0b002886c/data/plugins/palme.op1p",
-      "sha256": "ad6312b64a3086d60d0709c533494eaf916ba027b9894b3be3bc079aba95c570",
-      "sizeBytes": 15715,
-      "version": "78",
-      "requires": "op1r 78",
-      "source": "https://github.com/pcppcp/op1r-src/tree/9ae096dabacc0de57f6af4d2fe3d3c0cd47832a1/synth_sdk/plugins/palme",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/palme.op1p",
+      "sha256": "8350e552fab8194eb70123df3fa718367b7d065562a1a591aaec1c3d12bc7ada",
+      "sizeBytes": 15798,
+      "version": "80",
+      "requires": "op1r 80",
+      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/palme",
       "savedName": "palme"
     }
   ]

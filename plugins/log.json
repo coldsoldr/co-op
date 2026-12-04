@@ -928,6 +928,12 @@
       "draft": false
     },
     {
+      "id": "fxrack",
+      "added": "2026-12-01",
+      "draft": false,
+      "source": "https://github.com/VolkerJunginger/OP-1"
+    },
+    {
       "id": "hvnsg8s",
       "added": "2026-12-01",
       "source": "https://github.com/lessavyfav/heavens-gates",
@@ -942,12 +948,6 @@
       "issue": 19,
       "draft": false,
       "polished": "2026-12-04"
-    },
-    {
-      "id": "fxrack",
-      "added": "2026-12-01",
-      "draft": false,
-      "source": "https://github.com/VolkerJunginger/OP-1"
     },
     {
       "id": "sync",
@@ -968,49 +968,19 @@
       "source": "https://github.com/LizardMan245/opus"
     },
     {
+      "id": "arc_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
       "id": "bitsy",
       "added": "2026-12-04",
       "source": "https://github.com/lessavyfav/bitsy",
       "draft": false
     },
     {
-      "id": "woof",
-      "added": "2026-12-04",
-      "source": "https://github.com/lessavyfav/woof",
-      "draft": false
-    },
-    {
-      "id": "strum_robprane",
-      "added": "2026-12-04",
-      "source": "https://github.com/robprane/opus-plugins",
-      "draft": false
-    },
-    {
-      "id": "pinboard_robprane",
-      "added": "2026-12-04",
-      "source": "https://github.com/robprane/opus-plugins",
-      "draft": false
-    },
-    {
-      "id": "ludwig_robprane",
-      "added": "2026-12-04",
-      "source": "https://github.com/robprane/opus-plugins",
-      "draft": false
-    },
-    {
       "id": "granular_robprane",
-      "added": "2026-12-04",
-      "source": "https://github.com/robprane/opus-plugins",
-      "draft": false
-    },
-    {
-      "id": "moai_robprane",
-      "added": "2026-12-04",
-      "source": "https://github.com/robprane/opus-plugins",
-      "draft": false
-    },
-    {
-      "id": "mbira_robprane",
       "added": "2026-12-04",
       "source": "https://github.com/robprane/opus-plugins",
       "draft": false
@@ -1022,9 +992,39 @@
       "draft": false
     },
     {
-      "id": "arc_robprane",
+      "id": "ludwig_robprane",
       "added": "2026-12-04",
       "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "mbira_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "moai_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "pinboard_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "strum_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "woof",
+      "added": "2026-12-04",
+      "source": "https://github.com/lessavyfav/woof",
       "draft": false
     }
   ],

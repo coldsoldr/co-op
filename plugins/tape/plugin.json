@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/c51992e9f224c0d057bbc272cc069bb0b002886c/data/plugins/tape.op1p",
-      "sha256": "ee7c6ebbead04ace23ee302cd86aa3952f20200688ab0e6346120de1bc6046db",
-      "sizeBytes": 15483,
-      "version": "78",
-      "requires": "op1r 78",
-      "source": "https://github.com/pcppcp/op1r-src/tree/9ae096dabacc0de57f6af4d2fe3d3c0cd47832a1/synth_sdk/plugins/tape",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/tape.op1p",
+      "sha256": "c3b98cc42b6208699482bdcfdea22c98511af8789fba552448e25e1dfa18b58c",
+      "sizeBytes": 15606,
+      "version": "80",
+      "requires": "op1r 80",
+      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/tape",
       "savedName": "tape"
     }
   ]
