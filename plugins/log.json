@@ -765,16 +765,18 @@
     {
       "id": "bubbler",
       "added": "2026-11-14",
-      "draft": false,
+      "draft": true,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-11-18"
+      "polished": "2026-11-18",
+      "changed": "2026-12-02"
     },
     {
       "id": "delayed",
       "added": "2026-11-14",
-      "draft": false,
+      "draft": true,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-11-18"
+      "polished": "2026-11-18",
+      "changed": "2026-12-02"
     },
     {
       "id": "fickle",
@@ -804,9 +806,10 @@
     {
       "id": "pitchdelay",
       "added": "2026-11-14",
-      "draft": false,
+      "draft": true,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-11-18"
+      "polished": "2026-11-18",
+      "changed": "2026-12-02"
     },
     {
       "id": "pulsesync",
