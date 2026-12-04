@@ -989,6 +989,11 @@
       "draft": false
     },
     {
+      "id": "sketchplus",
+      "added": "2026-12-01",
+      "source": "https://github.com/lessavyfav/sketchplus",
+      "issue": 19,
+      "draft": true
       "id": "fxrack",
       "added": "2026-12-01",
       "draft": false,

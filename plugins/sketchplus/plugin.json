@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "sketchplus",
+  "name": "Sketchplus",
+  "firmware": "op1/hundekraft",
+  "kind": "feature",
+  "author": "the Sketch+ authors",
+  "description": "It needs an original OP-1 running hundekraft 3.3.1 or newer. The first time, a hand-drawn SKETCH+ is waiting on the Draw Page: shake the OP-1 hard to clear it.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://github.com/lessavyfav/sketchplus/releases/latest",
+  "version": "0.39",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/lessavyfav/sketchplus",
+  "requires": "hundekraft 3.3.1",
+  "tags": [
+    "feature",
+    "hundekraft"
+  ],
+  "fileUrl": "https://raw.githubusercontent.com/lessavyfav/sketchplus/b139b74f21c47827bb1e97bebf45713be4dde2fa/sketchplus.knl",
+  "sha256": "cb258f4e2026d798d90b1ed3c604fcbbd4c122b46ba183d05a89d53980601769",
+  "sizeBytes": 45952
+}
