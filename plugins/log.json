@@ -871,30 +871,9 @@
       "source": "https://github.com/pcppcp/op1r-src"
     },
     {
-      "id": "bubbler_volkerjunginger",
-      "added": "2026-11-21",
-      "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": false,
-      "polished": "2026-12-04"
-    },
-    {
-      "id": "delayed_volkerjunginger",
-      "added": "2026-11-21",
-      "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": false,
-      "polished": "2026-12-04"
-    },
-    {
       "id": "hollow_saint",
       "added": "2026-11-21",
       "source": "https://github.com/SammiBabe666/Project_Hollow_Saint",
-      "draft": false,
-      "polished": "2026-12-04"
-    },
-    {
-      "id": "pitchdelay_volkerjunginger",
-      "added": "2026-11-21",
-      "source": "https://github.com/VolkerJunginger/OP-1",
       "draft": false,
       "polished": "2026-12-04"
     },
@@ -1048,5 +1027,13 @@
       "source": "https://github.com/robprane/opus-plugins",
       "draft": false
     }
+  ],
+  "ignore": [
+    "VolkerJunginger/OP-1/Delay-Trio/bubbler.opmod",
+    "VolkerJunginger/OP-1/Delay-Trio/delayed.opmod",
+    "VolkerJunginger/OP-1/Delay-Trio/pitchdelay.opmod",
+    "VolkerJunginger/OP-1/docs/downloads/bubbler.opmod",
+    "VolkerJunginger/OP-1/docs/downloads/delayed.opmod",
+    "VolkerJunginger/OP-1/docs/downloads/pitchdelay.opmod"
   ]
 }
