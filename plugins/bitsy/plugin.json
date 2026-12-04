@@ -2,17 +2,12 @@
   "format": 1,
   "id": "bitsy",
   "name": "Bitsy",
-  "firmware": "op1/hundekraft",
   "kind": "fx",
   "author": "lessavyfav",
   "description": "Bitsy is a lo-fi delay whose read head runs through logic gates. A 16-bit counter passes through up to four operators, AND, OR, XOR and MSK, against a pattern you set on the knobs, so the echoes stutter, skip, swap places or play backwards in time with the bits. Shift gives the delay time, feedback, a sample-rate crush down to 500 Hz and the mix.",
   "license": "GPL-3.0-or-later",
-  "link": "https://github.com/lessavyfav/bitsy/releases/latest",
-  "version": "0.8",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "source": "https://github.com/lessavyfav/bitsy",
-  "requires": "hundekraft 3.3.1",
   "tags": [
     "effect",
     "delay",
@@ -20,7 +15,27 @@
     "glitch",
     "hundekraft"
   ],
-  "fileUrl": "https://raw.githubusercontent.com/lessavyfav/bitsy/9e81e94434ed6f1f2baf753a845690bdba40eca6/bitsy.knl",
-  "sha256": "9cf5db2512c27ef19a593076ca90bba1104b406ac8d023b391da5f07e9a59d03",
-  "sizeBytes": 15380
+  "builds": [
+    {
+      "firmware": "op1/hundekraft",
+      "link": "https://github.com/lessavyfav/bitsy/releases/latest",
+      "fileUrl": "https://raw.githubusercontent.com/lessavyfav/bitsy/9e81e94434ed6f1f2baf753a845690bdba40eca6/bitsy.knl",
+      "sha256": "9cf5db2512c27ef19a593076ca90bba1104b406ac8d023b391da5f07e9a59d03",
+      "sizeBytes": 15380,
+      "version": "0.8",
+      "requires": "hundekraft 3.3.1",
+      "source": "https://github.com/lessavyfav/bitsy"
+    },
+    {
+      "firmware": "op1/op1r",
+      "link": "https://pcppcp.github.io/op1r/web/",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/bitsy.op1p",
+      "sha256": "561b99f3a4288e3f1a2fc3685f85e2d55c86b0648770b03ef11a1c8afe337555",
+      "sizeBytes": 16250,
+      "version": "80",
+      "requires": "op1r 80",
+      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/bitsy",
+      "savedName": "bitsy"
+    }
+  ]
 }

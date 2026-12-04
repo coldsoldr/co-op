@@ -2,17 +2,12 @@
   "format": 1,
   "id": "sketchplus",
   "name": "Sketch+",
-  "firmware": "op1/hundekraft",
   "kind": "feature",
   "author": "lessavyfav",
   "description": "Sketch+ is the OP-1's Sketch sequencer with a quantizer. Draw any number of lines with the knobs or by tilting the OP-1, and they play as drawn; the Quantize Page pulls them onto the beat and into one of 11 scales, as far as you like, and turning it back down brings the drawing back. Shake the OP-1 and the drawing warps like ink on liquid; shake it hard to clear it.",
   "license": "GPL-3.0-or-later",
-  "link": "https://github.com/lessavyfav/sketchplus/releases/latest",
-  "version": "0.41",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "source": "https://github.com/lessavyfav/sketchplus",
-  "requires": "hundekraft 3.3.1",
   "credits": "After Teenage Engineering's stock Sketch sequencer; its structure is modelled on hundekraft's QUANT sequencer",
   "tags": [
     "feature",
@@ -21,7 +16,27 @@
     "tilt",
     "hundekraft"
   ],
-  "fileUrl": "https://raw.githubusercontent.com/lessavyfav/sketchplus/402fcef3035ff1a5ccae23595937cf72cbf51e53/sketchplus.knl",
-  "sha256": "74b3a524a86177e362aeb7be19a62d519eec521ce8cc04d389dcea42e8b0a72e",
-  "sizeBytes": 47420
+  "builds": [
+    {
+      "firmware": "op1/hundekraft",
+      "link": "https://github.com/lessavyfav/sketchplus/releases/latest",
+      "fileUrl": "https://raw.githubusercontent.com/lessavyfav/sketchplus/402fcef3035ff1a5ccae23595937cf72cbf51e53/sketchplus.knl",
+      "sha256": "74b3a524a86177e362aeb7be19a62d519eec521ce8cc04d389dcea42e8b0a72e",
+      "sizeBytes": 47420,
+      "version": "0.41",
+      "requires": "hundekraft 3.3.1",
+      "source": "https://github.com/lessavyfav/sketchplus"
+    },
+    {
+      "firmware": "op1/op1r",
+      "link": "https://pcppcp.github.io/op1r/web/",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/sketchplus.op1p",
+      "sha256": "f04af7f4aba03bef375099577c09ae4941909b984f513c9ee9c8459280e9145b",
+      "sizeBytes": 51264,
+      "version": "80",
+      "requires": "op1r 80",
+      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/sketchplus",
+      "savedName": "sketchplus"
+    }
+  ]
 }

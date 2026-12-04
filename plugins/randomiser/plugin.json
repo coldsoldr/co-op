@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/c51992e9f224c0d057bbc272cc069bb0b002886c/data/plugins/randomiser.op1p",
-      "sha256": "a40dfc6e863e4015f13dc1294e769a54bd60aa0db6cdd10f89ab18b633d86b12",
-      "sizeBytes": 9037,
-      "version": "78",
-      "requires": "op1r 78",
-      "source": "https://github.com/pcppcp/op1r-src/tree/9ae096dabacc0de57f6af4d2fe3d3c0cd47832a1/synth_sdk/plugins/randomiser",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/randomiser.op1p",
+      "sha256": "2ba4840a74f67a75024042d6a4ce73cd909478a359e2b78ff7420ab86a3ed73a",
+      "sizeBytes": 9097,
+      "version": "80",
+      "requires": "op1r 80",
+      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/randomiser",
       "savedName": "randomiser"
     }
   ]

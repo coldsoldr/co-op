@@ -2,17 +2,12 @@
   "format": 1,
   "id": "woof",
   "name": "Woof",
-  "firmware": "op1/hundekraft",
   "kind": "fx",
   "author": "lessavyfav",
   "description": "Woof is an overdrive, distortion and fuzz with seven models: tape, valve, amp, distortion, fuzz, a feedback loop that whines and chokes, and a bit mangler. DRIVE changes the grit but not the volume, and low cut, high cut, a compressor and the output level shape what comes out. On the screen, Pippi the dog barks your sound's waveform.",
   "license": "GPL-3.0-or-later",
-  "link": "https://github.com/lessavyfav/woof/releases/latest",
-  "version": "0.16",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "source": "https://github.com/lessavyfav/woof",
-  "requires": "hundekraft 3.3.1",
   "tags": [
     "effect",
     "distortion",
@@ -20,7 +15,27 @@
     "fuzz",
     "hundekraft"
   ],
-  "fileUrl": "https://raw.githubusercontent.com/lessavyfav/woof/a32943970806acaf9a044ed9e153457a4a9799e9/woof.knl",
-  "sha256": "6c4aa51ee16db17848d489d7465e54989e4c91e6e9bf5df5d9185cdaedbc5105",
-  "sizeBytes": 79576
+  "builds": [
+    {
+      "firmware": "op1/hundekraft",
+      "link": "https://github.com/lessavyfav/woof/releases/latest",
+      "fileUrl": "https://raw.githubusercontent.com/lessavyfav/woof/a32943970806acaf9a044ed9e153457a4a9799e9/woof.knl",
+      "sha256": "6c4aa51ee16db17848d489d7465e54989e4c91e6e9bf5df5d9185cdaedbc5105",
+      "sizeBytes": 79576,
+      "version": "0.16",
+      "requires": "hundekraft 3.3.1",
+      "source": "https://github.com/lessavyfav/woof"
+    },
+    {
+      "firmware": "op1/op1r",
+      "link": "https://pcppcp.github.io/op1r/web/",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/woof.op1p",
+      "sha256": "c135c2cf5223219b82f46fe51ff41e0ad864d4c1d560844767d7630405819239",
+      "sizeBytes": 80598,
+      "version": "80",
+      "requires": "op1r 80",
+      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/woof",
+      "savedName": "woof"
+    }
+  ]
 }
