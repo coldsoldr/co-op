@@ -4,34 +4,36 @@
   "name": "Pitch Delay",
   "kind": "fx",
   "author": "ESC_CODE",
-  "description": "A delay that shifts the pitch of its repeats, with an octave control and feedback up to 200%, so echoes can climb or fall with each pass. Loop Depth sets how much of the buffer the shifter reads. A port of Tom Erbe's +pitchdelay from SoundHack's Delay Trio.",
+  "description": "A delay that shifts the pitch of its repeats: two playback heads crossfade through the buffer, and feedback up to 200% sends the shifted sound round again, so echoes climb or fall with each pass. Octave and Loop Depth set the range and how much returns to the loop. A port of Tom Erbe's SoundHack +pitchdelay, on Opus and on op1r.",
   "license": "GPL-3.0-or-later",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "credits": "Tom Erbe / SoundHack's +pitchdelay (BSD-style licence)",
+  "credits": "Tom Erbe / SoundHack's +pitchdelay (BSD-style licence); op1r port by pcppcp",
   "tags": [
     "fx",
     "delay",
     "pitch-shift",
     "soundhack",
-    "opus"
+    "opus",
+    "op1r"
   ],
   "builds": [
     {
       "firmware": "op1/opus",
-      "link": "https://github.com/VolkerJunginger/OP-1/tree/main/Delay-Trio",
+      "link": "https://volkerjunginger.github.io/OP-1/delay-trio.html#pitch-delay",
+      "version": "1.0.1",
       "requires": "opus core 2.31",
       "source": "https://github.com/VolkerJunginger/OP-1/tree/main/Delay-Trio/Source"
     },
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/a712139876caf9378e521af96e8e77554778a9d9/data/plugins/pitch_delay.op1p",
-      "sha256": "17f22b3b795913c8d79ea7013b7e15032dce7230455765339191c7704fb54ab3",
-      "sizeBytes": 15651,
-      "version": "77",
-      "requires": "op1r 77",
-      "source": "https://github.com/pcppcp/op1r-src/tree/c11ba23bbbd273ee7d5137457a7c45add05afb06/synth_sdk/plugins/pitchdelay",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/pitch_delay.op1p",
+      "sha256": "3d1a895a8ce2a55c9ec9017cb9480587a36ab39667dc1e732949c2e00aff3c71",
+      "sizeBytes": 39240,
+      "version": "80",
+      "requires": "op1r 80",
+      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/pitchdelay",
       "savedName": "pitch delay"
     }
   ]

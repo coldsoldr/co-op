@@ -5,15 +5,20 @@
   "firmware": "op1/opus",
   "kind": "feature",
   "author": "ESC_CODE",
-  "description": "Five envelope followers derived from live audio.",
+  "version": "1.0.6",
+  "description": "Five envelope followers from one input: A follows the level of the mic, line in, radio, USB or a Link Audio stream from Live, and B to E add more inversion and delay. Freeze a take and loop it, whole or a lane at a time, and send each lane to an instrument or envelope control and an effect parameter.",
   "license": "GPL-3.0-only",
-  "link": "https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many",
+  "link": "https://volkerjunginger.github.io/OP-1/one-to-many.html#trace",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "source": "https://github.com/VolkerJunginger/OP-1",
-  "requires": "opus 2.58",
+  "source": "https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many",
+  "requires": "opus core 2.69",
   "tags": [
     "feature",
+    "lfo",
+    "envelope-follower",
+    "modulation",
+    "link-audio",
     "opus"
   ]
 }

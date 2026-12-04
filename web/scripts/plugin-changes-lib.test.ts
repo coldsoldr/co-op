@@ -25,6 +25,7 @@ const log: PluginLog = {
     { id: 'fluke', added: '2026-11-14', source: 'https://github.com/o/r', draft: false, polished: '2026-11-18' },
     { id: 'hail', added: '2026-10-29', source: 'https://github.com/Hundekraft/op1-workshop', draft: false },
     { id: 'mine', added: '2026-10-29', source: 'https://github.com/coldsoldr/x', draft: false },
+    { id: 'aether', added: '2026-11-11', source: 'https://github.com/pcppcp/op1r', draft: false },
     { id: 'waiting', added: '2026-11-14', source: 'https://github.com/o/r', draft: true },
   ],
 };
@@ -33,6 +34,10 @@ const manifests = new Map<string, Record<string, unknown>>([
   ['fluke', { link: 'https://github.com/o/r/tree/main/Fluke' }],
   ['hail', { link: 'https://hundekraft.github.io/op1-workshop/', source: 'https://github.com/pcppcp/op1r' }],
   ['mine', { link: 'https://github.com/coldsoldr/x/releases/latest' }],
+  [
+    'aether',
+    { builds: [{ link: 'https://hundekraft.github.io/op1-workshop/' }, { link: 'https://pcppcp.github.io/op1r/web/' }], source: 'https://github.com/pcppcp/op1r' },
+  ],
   ['waiting', { link: 'https://github.com/o/r' }],
 ]);
 const trioQuery = `repos/o/r/commits?since=2026-11-15T00:00:00Z&per_page=20&path=${encodeURIComponent('Delay-Trio')}`;

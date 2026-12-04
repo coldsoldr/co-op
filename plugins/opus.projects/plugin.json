@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "opus.projects",
+  "name": "tape projects",
+  "firmware": "op1/opus",
+  "kind": "feature",
+  "author": "LizardMan",
+  "version": "2.1.3",
+  "description": "With a flash drive in, shift + tape opens the tape page instead of the erase question. Lift saves the tape as a project on the drive: a folder in its tape folder with the four tracks as AIFF files any audio program opens, and the loop, the tempo, the mixer, the EQ, the master effect and the levels. Drop opens the projects, newest first: a project's parts each have a tick, so untick what you don't want, and a track can go into another slot.",
+  "license": "LicenseRef-Freeware",
+  "link": "https://github.com/LizardMan245/opus/releases",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "requires": "opus 2.0 beta 5.1",
+  "savedName": "opus.projects",
+  "tags": [
+    "tape",
+    "opus"
+  ]
+}

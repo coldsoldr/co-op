@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "mbira_robprane",
+  "name": "Mbira (HK)",
+  "firmware": "op1/opus",
+  "kind": "synth",
+  "author": "robprane",
+  "description": "Mbira is hundekraft's kalimba: every note plucks a steel tine that rings in a wooden box and fades by itself, and bottle caps can buzz along. This is robprane's port of it to Opus 2, with the sound-hole wah and the original screen art.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://github.com/robprane/opus-plugins/releases/latest",
+  "version": "1.0.0",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/robprane/opus-plugins/tree/main/plugins/hkport.mbira",
+  "requires": "opus core 2.21",
+  "credits": "MBIRA by hundekraft (GPL-3.0-or-later)",
+  "tags": [
+    "synth",
+    "opus",
+    "port",
+    "kalimba",
+    "physical-model"
+  ]
+}

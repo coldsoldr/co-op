@@ -4,13 +4,20 @@
   "name": "Cathedral of the Hollow Saint",
   "kind": "synth",
   "author": "SammiBabe666",
-  "description": "A haunted hurdy-gurdy for the original Teenage Engineering OP-1: a kennel synth plugin (hollow_saint) for the Hundekraft OP-1 Workshop 3.0.x. Bowed melody strings, a drone that can hold a key like real bourdons, a buzzing bridge that kicks in on tempo-locked wheel strokes, and a cathedral that darkens, rings and tolls a distant bell.",
+  "description": "Cathedral of the Hollow Saint is SammiBabe666's own release of their hurdy-gurdy synth, for hundekraft and Opus 2. Each note is a bowed string over a drone that follows your lowest note or holds a key, with a buzzing bridge that kicks in on tempo-locked wheel strokes, inside a stone room that darkens and tolls a distant bell. Push green for the Lo-Fi Relic, an old tape in a forgotten room; it's all synthesis, no samples.",
   "license": "GPL-3.0-or-later",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
   "source": "https://github.com/SammiBabe666/Project_Hollow_Saint",
+  "credits": "Original design; its polyBLEP follows Hundekraft's EVA and its preset writer is adapted from Hundekraft's MBIRA",
+  "video": "https://raw.githubusercontent.com/SammiBabe666/Project_Hollow_Saint/main/docs/media/hollow_saint_0.7.8_demo.mp4",
   "tags": [
-    "synth"
+    "synth",
+    "hurdy-gurdy",
+    "drone",
+    "lo-fi",
+    "hundekraft",
+    "opus"
   ],
   "builds": [
     {

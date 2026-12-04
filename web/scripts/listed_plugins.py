@@ -47,7 +47,13 @@ UA = {'User-Agent': 'co-op-catalogue-import'}
 # ---------------------------------------------------------------- helpers
 
 def fetch(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+    """GitHub's API with the job's token when there is one (GITHUB_TOKEN): without it, requests from a shared runner
+    run into GitHub's limit for anonymous requests and the refresh stops."""
+    headers = dict(UA)
+    token = os.environ.get('GITHUB_TOKEN')
+    if token and url.startswith('https://api.github.com/'):
+        headers['Authorization'] = f'Bearer {token}'
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
         return r.read()
 
 

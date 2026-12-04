@@ -21,7 +21,7 @@
     {
       "firmware": "op1/hundekraft",
       "link": "https://github.com/SammiBabe666/Project_Bloodmoon/tree/main/download",
-      "fileUrl": "https://raw.githubusercontent.com/SammiBabe666/Project_Bloodmoon/662077d6cae6fd51a55d78862e2d4b9a75bc8147/download/hundekraft/bloodmoon.knl",
+      "fileUrl": "https://raw.githubusercontent.com/SammiBabe666/Project_Bloodmoon/c2c023adddba7639e2a38f7fb5e0d650cfb5b348/download/hundekraft/bloodmoon.knl",
       "sha256": "e8b8a691bdfbdb6322f3876a34399a1eb101859568fadb09ecdf7cd21eb41201",
       "sizeBytes": 46148,
       "version": "1.4",
@@ -36,12 +36,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/a712139876caf9378e521af96e8e77554778a9d9/data/plugins/bloodmoon.op1p",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/bloodmoon.op1p",
       "sha256": "17352c5d345a2a3a713289195d5336c29866a6635fbbc84307256b7d5fc59629",
       "sizeBytes": 17519,
-      "version": "77",
-      "requires": "op1r 77",
-      "source": "https://github.com/pcppcp/op1r-src/tree/c11ba23bbbd273ee7d5137457a7c45add05afb06/synth_sdk/plugins/bloodmoon",
+      "version": "80",
+      "requires": "op1r 80",
+      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/bloodmoon",
       "savedName": "bloodmoon"
     }
   ]

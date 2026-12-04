@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "ludwig_robprane",
+  "name": "Ludwig (HK)",
+  "firmware": "op1/opus",
+  "kind": "synth",
+  "author": "robprane",
+  "description": "Ludwig is hundekraft's grand piano rebuilt from measurements of a real one, so you can stretch its overtones into bells, lengthen the ring or retune it to old temperaments. This is robprane's port of it to Opus 2, with eight temperaments, the Beethoven screen on T1 and a control guide on T2.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://github.com/robprane/opus-plugins/releases/latest",
+  "version": "1.0.0",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/robprane/opus-plugins/tree/main/plugins/hkport.ludwig",
+  "requires": "opus core 2.21",
+  "credits": "LUDWIG by hundekraft (GPL-3.0-or-later); Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0); art by Rackes",
+  "tags": [
+    "synth",
+    "opus",
+    "port",
+    "piano",
+    "additive",
+    "spectral"
+  ]
+}

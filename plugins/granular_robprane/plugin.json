@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "granular_robprane",
+  "name": "Granular (HK)",
+  "firmware": "op1/opus",
+  "kind": "synth",
+  "author": "robprane",
+  "description": "Granular plays a sampler recording as clouds of grains, up to 24 at once, from the position you choose. It comes from pcppcp's op1r, by way of hundekraft's kennel port, and this is robprane's port of it to Opus 2: pick any sampler sample from shift and T1, or record one from the mic or line input.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://github.com/robprane/opus-plugins/releases/latest",
+  "version": "1.0.0",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/robprane/opus-plugins/tree/main/plugins/hkport.granular",
+  "requires": "opus core 2.21",
+  "credits": "Granular from pcppcp's op1r, ported to kennel by Hundekraft; robprane's NOTICE also names displayname808 (GPL-3.0-or-later)",
+  "tags": [
+    "synth",
+    "opus",
+    "port",
+    "granular",
+    "sampler"
+  ]
+}

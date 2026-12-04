@@ -5,17 +5,19 @@
   "firmware": "op1/opus",
   "kind": "fx",
   "author": "ESC_CODE",
-  "description": "A compressor for synths, drums or the master mix, with RMS detection and a program-dependent response after the dbx 160A. Blend the compressed sound back in with Mix, or duck an instrument under the HITS kick.",
-  "link": "https://volkerjunginger.github.io/OP-1/#grip",
+  "version": "1.0.4",
+  "description": "A compressor for synth, drum or master effects, with RMS detection and a program-dependent response after the dbx 160A. Blend the compressed sound back in with Mix, or, on a drum effect, duck it under the HITS kick.",
+  "license": "GPL-3.0-only",
+  "link": "https://volkerjunginger.github.io/OP-1/fluke.html#grip",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
   "source": "https://github.com/VolkerJunginger/OP-1/tree/main/Fluke/Source",
   "requires": "opus core 2.34",
+  "credits": "RMS detection and program-dependent gain response after the dbx 160A",
   "tags": [
     "fx",
     "compressor",
     "dynamics",
     "opus"
-  ],
-  "license": "GPL-3.0-only"
+  ]
 }

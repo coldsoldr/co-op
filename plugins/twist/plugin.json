@@ -5,15 +5,20 @@
   "firmware": "op1/opus",
   "kind": "feature",
   "author": "ESC_CODE",
-  "description": "Five LFOs with smooth random morphing and wavefolding.",
+  "version": "1.0.1",
+  "description": "Five LFOs that morph from regular waves towards smooth random. RAND and FOLD act more on each lane from A to E, so A keeps its shape while E goes fully random or folded, and an internal sine or one of the lanes can move both. Each lane has its own wave, depth and targets.",
   "license": "GPL-3.0-only",
-  "link": "https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many",
+  "link": "https://volkerjunginger.github.io/OP-1/one-to-many.html#twist",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "source": "https://github.com/VolkerJunginger/OP-1",
-  "requires": "opus 2.31",
+  "source": "https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many",
+  "requires": "opus core 2.31",
   "tags": [
     "feature",
+    "lfo",
+    "random",
+    "wavefolder",
+    "modulation",
     "opus"
   ]
 }

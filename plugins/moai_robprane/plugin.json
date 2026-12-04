@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "moai_robprane",
+  "name": "Moai (HK)",
+  "firmware": "op1/opus",
+  "kind": "synth",
+  "author": "robprane",
+  "description": "Moai is fungiboletus's synth modelled on the Minimoog Model D: three oscillators and noise into a four-pole ladder filter, with a contour that sweeps it. This is robprane's port of hundekraft's kennel version to Opus 2, with 32 setups, 50 presets and four pages of deeper settings saved with the sound.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://github.com/robprane/opus-plugins/releases/latest",
+  "version": "1.0.0",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/robprane/opus-plugins/tree/main/plugins/hkport.moai",
+  "requires": "opus core 2.21",
+  "credits": "Moai by fungiboletus (op-moai), brought into kennel by Hundekraft (GPL-3.0-or-later)",
+  "tags": [
+    "synth",
+    "opus",
+    "port",
+    "minimoog",
+    "analog-model",
+    "ladder-filter"
+  ]
+}

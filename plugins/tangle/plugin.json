@@ -5,15 +5,18 @@
   "firmware": "op1/opus",
   "kind": "synth",
   "author": "ESC_CODE",
-  "description": "Four-oscillator polyphonic instrument with tilt, rotation, random morphing and fold.",
+  "version": "1.0.0",
+  "description": "A polyphonic synth with four oscillators per note, each on its own wave. TILT spreads B, C and D in pitch around A, up to four times its frequency or down to a quarter, ROT shifts their phase, RAND morphs them towards smooth random and FOLD folds them. It plays four notes at once, on the OP-1's envelope.",
   "license": "GPL-3.0-only",
-  "link": "https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many",
+  "link": "https://volkerjunginger.github.io/OP-1/one-to-many.html#tangle",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "source": "https://github.com/VolkerJunginger/OP-1",
-  "requires": "opus 2.31",
+  "source": "https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many",
+  "requires": "opus core 2.31",
   "tags": [
     "synth",
+    "additive",
+    "wavefolder",
     "opus"
   ]
 }
