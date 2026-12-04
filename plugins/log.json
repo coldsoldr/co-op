@@ -67,16 +67,14 @@
     {
       "id": "aether",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "amp",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "arc",
@@ -93,16 +91,14 @@
     {
       "id": "blot",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "brassophone",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "c64arp",
@@ -118,16 +114,14 @@
     {
       "id": "chord",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "clouds",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "composer",
@@ -150,37 +144,32 @@
     {
       "id": "dddd",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "dots",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "drumplus",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "elg",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "ente",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "erdtree",
@@ -190,16 +179,14 @@
     {
       "id": "euclid",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "eva",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "fasterase",
@@ -210,9 +197,8 @@
     {
       "id": "father",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "file",
@@ -223,9 +209,8 @@
     {
       "id": "fmbell",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "gin",
@@ -235,23 +220,20 @@
     {
       "id": "granular",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "grids_op1r",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "hail",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "hold",
@@ -274,16 +256,14 @@
     {
       "id": "juni",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "juni_chorus",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "latch",
@@ -306,9 +286,8 @@
     {
       "id": "mbira",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "midicc",
@@ -331,16 +310,14 @@
     {
       "id": "moai",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/fungiboletus/op-moai",
-      "changed": "2026-11-16"
+      "draft": false,
+      "source": "https://github.com/fungiboletus/op-moai"
     },
     {
       "id": "monolit",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "naming",
@@ -351,9 +328,8 @@
     {
       "id": "nostromo",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "oblique",
@@ -526,9 +502,8 @@
     {
       "id": "oracle",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "oxbow",
@@ -545,16 +520,14 @@
     {
       "id": "peal",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "pew",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "plate",
@@ -577,37 +550,32 @@
     {
       "id": "rackverb",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "randomiser",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r-src",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r-src"
     },
     {
       "id": "reactor",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "reverb",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "samplerplus",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "sampletools",
@@ -624,16 +592,14 @@
     {
       "id": "sid",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "sister",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "snap",
@@ -644,16 +610,14 @@
     {
       "id": "snowglobe",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "steve",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "strum",
@@ -664,16 +628,14 @@
     {
       "id": "stutter",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "supersaw",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "sysmon",
@@ -684,16 +646,14 @@
     {
       "id": "taffy",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "tape",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/pcppcp/op1r",
-      "changed": "2026-11-20"
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r"
     },
     {
       "id": "tapes",
@@ -722,9 +682,8 @@
     {
       "id": "vapora",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "vox",
@@ -741,16 +700,14 @@
     {
       "id": "washer",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "wavetable",
       "added": "2026-11-11",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "cs_hall",
@@ -765,18 +722,16 @@
     {
       "id": "bubbler",
       "added": "2026-11-14",
-      "draft": true,
+      "draft": false,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-11-18",
-      "changed": "2026-12-02"
+      "polished": "2026-12-04"
     },
     {
       "id": "delayed",
       "added": "2026-11-14",
-      "draft": true,
+      "draft": false,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-11-18",
-      "changed": "2026-12-02"
+      "polished": "2026-12-04"
     },
     {
       "id": "fickle",
@@ -786,10 +741,9 @@
     {
       "id": "fluke",
       "added": "2026-11-14",
-      "draft": true,
+      "draft": false,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-11-18",
-      "changed": "2026-11-19"
+      "polished": "2026-12-04"
     },
     {
       "id": "midireverb",
@@ -806,10 +760,9 @@
     {
       "id": "pitchdelay",
       "added": "2026-11-14",
-      "draft": true,
+      "draft": false,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-11-18",
-      "changed": "2026-12-02"
+      "polished": "2026-12-04"
     },
     {
       "id": "pulsesync",
@@ -822,25 +775,22 @@
       "id": "flux",
       "added": "2026-11-16",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true,
-      "polished": "2026-11-18",
-      "changed": "2026-11-19"
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "grip",
       "added": "2026-11-16",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true,
-      "polished": "2026-11-18",
-      "changed": "2026-11-19"
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "hits",
       "added": "2026-11-16",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true,
-      "polished": "2026-11-18",
-      "changed": "2026-11-19"
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "drift",
@@ -887,9 +837,8 @@
     {
       "id": "windwood",
       "added": "2026-11-18",
-      "draft": true,
-      "source": "https://github.com/Hundekraft/op1-workshop",
-      "changed": "2026-11-19"
+      "draft": false,
+      "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {
       "id": "ploc",
@@ -925,25 +874,29 @@
       "id": "bubbler_volkerjunginger",
       "added": "2026-11-21",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "delayed_volkerjunginger",
       "added": "2026-11-21",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "hollow_saint",
       "added": "2026-11-21",
       "source": "https://github.com/SammiBabe666/Project_Hollow_Saint",
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "pitchdelay_volkerjunginger",
       "added": "2026-11-21",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "crossword",
@@ -961,25 +914,29 @@
       "id": "tangle",
       "added": "2026-11-29",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "tilt",
       "added": "2026-11-29",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "trace",
       "added": "2026-11-29",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "twist",
       "added": "2026-11-29",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "abyss",
@@ -996,14 +953,16 @@
       "added": "2026-12-01",
       "source": "https://github.com/lessavyfav/heavens-gates",
       "issue": 21,
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "sketchplus",
       "added": "2026-12-01",
       "source": "https://github.com/lessavyfav/sketchplus",
       "issue": 19,
-      "draft": true
+      "draft": false,
+      "polished": "2026-12-04"
     },
     {
       "id": "fxrack",
@@ -1028,6 +987,66 @@
       "added": "2026-12-02",
       "draft": false,
       "source": "https://github.com/LizardMan245/opus"
+    },
+    {
+      "id": "bitsy",
+      "added": "2026-12-04",
+      "source": "https://github.com/lessavyfav/bitsy",
+      "draft": false
+    },
+    {
+      "id": "woof",
+      "added": "2026-12-04",
+      "source": "https://github.com/lessavyfav/woof",
+      "draft": false
+    },
+    {
+      "id": "strum_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "pinboard_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "ludwig_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "granular_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "moai_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "mbira_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "juni_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
+    },
+    {
+      "id": "arc_robprane",
+      "added": "2026-12-04",
+      "source": "https://github.com/robprane/opus-plugins",
+      "draft": false
     }
   ]
 }

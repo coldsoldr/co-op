@@ -4,22 +4,24 @@
   "name": "Pitch Delay",
   "kind": "fx",
   "author": "ESC_CODE",
-  "description": "A delay that shifts the pitch of its repeats, with an octave control and feedback up to 200%, so echoes can climb or fall with each pass. Loop Depth sets how much of the buffer the shifter reads. A port of Tom Erbe's +pitchdelay from SoundHack's Delay Trio.",
+  "description": "A delay that shifts the pitch of its repeats: two playback heads crossfade through the buffer, and feedback up to 200% sends the shifted sound round again, so echoes climb or fall with each pass. Octave and Loop Depth set the range and how much returns to the loop. A port of Tom Erbe's SoundHack +pitchdelay, on Opus and on op1r.",
   "license": "GPL-3.0-or-later",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "credits": "Tom Erbe / SoundHack's +pitchdelay (BSD-style licence)",
+  "credits": "Tom Erbe / SoundHack's +pitchdelay (BSD-style licence); op1r port by pcppcp",
   "tags": [
     "fx",
     "delay",
     "pitch-shift",
     "soundhack",
-    "opus"
+    "opus",
+    "op1r"
   ],
   "builds": [
     {
       "firmware": "op1/opus",
-      "link": "https://github.com/VolkerJunginger/OP-1/tree/main/Delay-Trio",
+      "link": "https://volkerjunginger.github.io/OP-1/delay-trio.html#pitch-delay",
+      "version": "1.0.1",
       "requires": "opus core 2.31",
       "source": "https://github.com/VolkerJunginger/OP-1/tree/main/Delay-Trio/Source"
     },

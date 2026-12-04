@@ -5,8 +5,10 @@
   "firmware": "op1/opus",
   "kind": "feature",
   "author": "ESC_CODE",
-  "description": "Two LFOs for every HITS pad, on the drum LFO page. Each has its own wave, rate, depth and target, and keeps running between hits, so the next hit picks up where it is. It needs HITS.",
-  "link": "https://volkerjunginger.github.io/OP-1/#flux",
+  "version": "1.0.5",
+  "description": "Two LFOs for every HITS pad, on the drum LFO page. Each has its own wave, rate, depth and target, and keeps running between hits, so the next hit picks up where it is. It needs HITS 1.0.2 or later.",
+  "license": "GPL-3.0-only",
+  "link": "https://volkerjunginger.github.io/OP-1/fluke.html#flux",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
   "source": "https://github.com/VolkerJunginger/OP-1/tree/main/Fluke/Source",
@@ -16,6 +18,5 @@
     "lfo",
     "drum",
     "opus"
-  ],
-  "license": "GPL-3.0-only"
+  ]
 }

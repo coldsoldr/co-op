@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "bitsy",
+  "name": "Bitsy",
+  "firmware": "op1/hundekraft",
+  "kind": "fx",
+  "author": "lessavyfav",
+  "description": "Bitsy is a lo-fi delay whose read head runs through logic gates. A 16-bit counter passes through up to four operators, AND, OR, XOR and MSK, against a pattern you set on the knobs, so the echoes stutter, skip, swap places or play backwards in time with the bits. Shift gives the delay time, feedback, a sample-rate crush down to 500 Hz and the mix.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://github.com/lessavyfav/bitsy/releases/latest",
+  "version": "0.8",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/lessavyfav/bitsy",
+  "requires": "hundekraft 3.3.1",
+  "tags": [
+    "effect",
+    "delay",
+    "lo-fi",
+    "glitch",
+    "hundekraft"
+  ],
+  "fileUrl": "https://raw.githubusercontent.com/lessavyfav/bitsy/9e81e94434ed6f1f2baf753a845690bdba40eca6/bitsy.knl",
+  "sha256": "9cf5db2512c27ef19a593076ca90bba1104b406ac8d023b391da5f07e9a59d03",
+  "sizeBytes": 15380
+}

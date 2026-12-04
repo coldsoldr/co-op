@@ -1,11 +1,11 @@
 {
   "format": 1,
   "id": "hvnsg8s",
-  "name": "Hvnsg8s",
+  "name": "Heaven's Gates",
   "firmware": "op1/hundekraft",
   "kind": "feature",
-  "author": "the Heaven's Gates authors",
-  "description": "It needs an original OP-1 running hundekraft 3.3.1 or newer. It replaces the older Heaven's Gates effect and HEAVENS LFO.",
+  "author": "lessavyfav",
+  "description": "Heaven's Gates is a trance gate that sits in the LFO list. It gates a synth or drum sound to a rhythm: its volume, its pitch, an engine knob, an envelope stage or an effect knob. 30 patterns and ten of your own, five shapes, a second target at its own rate, step editing and dice.",
   "license": "GPL-3.0-or-later",
   "link": "https://github.com/lessavyfav/heavens-gates/releases/latest",
   "version": "0.38",
@@ -15,6 +15,9 @@
   "requires": "hundekraft 3.3.1",
   "tags": [
     "feature",
+    "lfo",
+    "gate",
+    "trance-gate",
     "hundekraft"
   ],
   "fileUrl": "https://raw.githubusercontent.com/lessavyfav/heavens-gates/887964f6f253bc1a6aec602c3af423fd64230eff/hvnsg8s.knl",

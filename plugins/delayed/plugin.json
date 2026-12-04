@@ -4,22 +4,24 @@
   "name": "Delayed",
   "kind": "fx",
   "author": "ESC_CODE",
-  "description": "A modulated delay with a resonant filter in the feedback path, feedback up to 200% and a Freeze that holds what is in the buffer. An LFO with six shapes moves the delay time, with an optional Smooth setting that rounds off its edges. A port of Tom Erbe's +delay from SoundHack's Delay Trio.",
+  "description": "A modulated delay from ESC_CODE's Delay Trio. An LFO with six shapes moves the read position for chorus, flanging and drifting pitch, a resonant filter shapes repeats that feed back up to 200%, and Freeze holds what is in the buffer. A port of Tom Erbe's SoundHack +delay, on Opus and on op1r.",
   "license": "GPL-3.0-or-later",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "credits": "Tom Erbe / SoundHack's +delay (BSD-style licence)",
+  "credits": "Tom Erbe / SoundHack's +delay (BSD-style licence); op1r port by pcppcp",
   "tags": [
     "fx",
     "delay",
     "lfo",
     "soundhack",
-    "opus"
+    "opus",
+    "op1r"
   ],
   "builds": [
     {
       "firmware": "op1/opus",
-      "link": "https://github.com/VolkerJunginger/OP-1/tree/main/Delay-Trio",
+      "link": "https://volkerjunginger.github.io/OP-1/delay-trio.html#delayed",
+      "version": "1.0.1",
       "requires": "opus core 2.31",
       "source": "https://github.com/VolkerJunginger/OP-1/tree/main/Delay-Trio/Source"
     },

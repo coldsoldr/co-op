@@ -5,15 +5,18 @@
   "firmware": "op1/opus",
   "kind": "feature",
   "author": "ESC_CODE",
-  "description": "Five LFOs with shared rate spread and phase rotation.",
+  "version": "1.0.1",
+  "description": "Five LFOs spread in rate and phase around the centre lane C. TILT sets the rate ratios, from all equal to a quarter up to four times C's rate, ROT shifts their phases, and C runs free in milliseconds or in tempo. Each lane has its own wave, depth and targets.",
   "license": "GPL-3.0-only",
-  "link": "https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many",
+  "link": "https://volkerjunginger.github.io/OP-1/one-to-many.html#tilt",
   "screenshot": "screenshot.png",
   "manual": "manual.md",
-  "source": "https://github.com/VolkerJunginger/OP-1",
-  "requires": "opus 2.31",
+  "source": "https://github.com/VolkerJunginger/OP-1/tree/main/One-To-Many",
+  "requires": "opus core 2.31",
   "tags": [
     "feature",
+    "lfo",
+    "modulation",
     "opus"
   ]
 }

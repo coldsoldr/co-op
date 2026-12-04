@@ -1,11 +1,11 @@
 {
   "format": 1,
   "id": "sketchplus",
-  "name": "Sketchplus",
+  "name": "Sketch+",
   "firmware": "op1/hundekraft",
   "kind": "feature",
-  "author": "the Sketch+ authors",
-  "description": "It needs an original OP-1 running hundekraft 3.3.1 or newer. The first time, a hand-drawn SKETCH+ is waiting on the Draw Page: shake the OP-1 hard to clear it.",
+  "author": "lessavyfav",
+  "description": "Sketch+ is the OP-1's Sketch sequencer with a quantizer. Draw any number of lines with the knobs or by tilting the OP-1, and they play as drawn; the Quantize Page pulls them onto the beat and into one of 11 scales, as far as you like, and turning it back down brings the drawing back. Shake the OP-1 and the drawing warps like ink on liquid; shake it hard to clear it.",
   "license": "GPL-3.0-or-later",
   "link": "https://github.com/lessavyfav/sketchplus/releases/latest",
   "version": "0.39",
@@ -13,8 +13,12 @@
   "manual": "manual.md",
   "source": "https://github.com/lessavyfav/sketchplus",
   "requires": "hundekraft 3.3.1",
+  "credits": "After Teenage Engineering's stock Sketch sequencer; its structure is modelled on hundekraft's QUANT sequencer",
   "tags": [
     "feature",
+    "sequencer",
+    "quantizer",
+    "tilt",
     "hundekraft"
   ],
   "fileUrl": "https://raw.githubusercontent.com/lessavyfav/sketchplus/b139b74f21c47827bb1e97bebf45713be4dde2fa/sketchplus.knl",

@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "strum_robprane",
+  "name": "Strum (HK)",
+  "firmware": "op1/opus",
+  "kind": "synth",
+  "author": "robprane",
+  "description": "Strum is hundekraft's Martin HD28 acoustic guitar, recorded note by note: every key plays a chord in your key and scale, strummed in one of 28 patterns that follow the tempo. This is robprane's port of it to Opus 2, a native .opmod with the guitar samples built in.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://github.com/robprane/opus-plugins/releases/latest",
+  "version": "1.0.0",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/robprane/opus-plugins/tree/main/plugins/hkport.strum",
+  "requires": "opus core 2.21",
+  "credits": "Strum by hundekraft (GPL-3.0-or-later); guitar: Jeff Learman's Martin HD28 samples (CC0)",
+  "tags": [
+    "synth",
+    "opus",
+    "port",
+    "guitar",
+    "acoustic",
+    "sampled",
+    "chords"
+  ]
+}
