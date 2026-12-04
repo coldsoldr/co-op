@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "hvnsg8s",
+  "name": "Hvnsg8s",
+  "firmware": "op1/hundekraft",
+  "kind": "feature",
+  "author": "the Heaven's Gates authors",
+  "description": "It needs an original OP-1 running hundekraft 3.3.1 or newer. It replaces the older Heaven's Gates effect and HEAVENS LFO.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://github.com/lessavyfav/heavens-gates/releases/latest",
+  "version": "0.38",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/lessavyfav/heavens-gates",
+  "requires": "hundekraft 3.3.1",
+  "tags": [
+    "feature",
+    "hundekraft"
+  ],
+  "fileUrl": "https://raw.githubusercontent.com/lessavyfav/heavens-gates/887964f6f253bc1a6aec602c3af423fd64230eff/hvnsg8s.knl",
+  "sha256": "477e27b7b8e05430e24c34f40e647973db08f3f349a74e901aabc8e67078e36e",
+  "sizeBytes": 59032
+}
