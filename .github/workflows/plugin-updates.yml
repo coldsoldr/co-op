@@ -122,7 +122,10 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install --quiet pillow==11.3.0
       - name: Refresh the workshop and Opus listings
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           python -I web/scripts/listed_plugins.py | tee "$RUNNER_TEMP/refresh.log"
           pnpm --filter @co-op/web plugins:log
       - name: Validate and describe
