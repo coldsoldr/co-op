@@ -20,7 +20,7 @@
     {
       "firmware": "op1/opus",
       "link": "https://github.com/coldsoldr/op1-plugins/releases",
-      "version": "2.2.5",
+      "version": "2.3.1",
       "requires": "opus core 2.31",
       "source": "https://github.com/coldsoldr/op1-plugins"
     }
