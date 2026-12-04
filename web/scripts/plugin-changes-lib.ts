@@ -12,7 +12,7 @@ import type { LogEntry, PluginLog } from './plugin-log-lib';
 import type { Remote } from './plugin-updates-lib';
 
 /** Kept by listed_plugins.py. */
-export const REFRESHED_PREFIXES = ['https://hundekraft.github.io/op1-workshop/', 'https://github.com/LizardMan245/opus/releases'];
+export const REFRESHED_PREFIXES = ['https://hundekraft.github.io/op1-workshop/', 'https://github.com/LizardMan245/opus/releases', 'https://pcppcp.github.io/op1r/web/'];
 /** The owner's own repos: their changes come with their own commits to co-op. */
 const OWN = /^coldsoldr\//i;
 
