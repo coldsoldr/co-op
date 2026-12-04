@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "sync",
+  "name": "SYNC",
+  "firmware": "op1/opus",
+  "kind": "feature",
+  "author": "ESC_CODE",
+  "description": "Keeps the OP-1 in time with USB MIDI clock, an Ableton Link session or an analog pulse on the line input. With Link Audio it sends the mic, line input, FM radio, synth, drum, tape or master channels to Ableton Live over USB, and brings a Live track back into the tape or sampler, FX RACK or TRACE.",
+  "license": "GPL-3.0-only",
+  "link": "https://volkerjunginger.github.io/OP-1/sync.html",
+  "version": "2.0.2",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/VolkerJunginger/OP-1/tree/main/SYNC",
+  "requires": "opus core 2.68",
+  "credits": "Pulse clock from Pulse Sync 1.1.11, by the same author. Link and Link Audio are C ports based on Ableton Link 4.1.1 by Ableton AG (GPL option); networking by lwIP 2.2.1 (BSD)",
+  "tags": [
+    "feature",
+    "sync",
+    "clock",
+    "ableton-link",
+    "link-audio",
+    "midi",
+    "opus"
+  ]
+}
