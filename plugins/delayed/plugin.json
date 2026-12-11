@@ -21,7 +21,7 @@
     {
       "firmware": "op1/opus",
       "link": "https://volkerjunginger.github.io/OP-1/delay-trio.html#delayed",
-      "version": "1.0.1",
+      "version": "delay-trio-v1.1.0",
       "requires": "opus core 2.31",
       "source": "https://github.com/VolkerJunginger/OP-1/tree/main/Delay-Trio/Source"
     },
