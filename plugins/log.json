@@ -1026,6 +1026,18 @@
       "added": "2026-12-04",
       "source": "https://github.com/lessavyfav/woof",
       "draft": false
+    },
+    {
+      "id": "chopunch",
+      "added": "2026-12-11",
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r-src"
+    },
+    {
+      "id": "cross",
+      "added": "2026-12-11",
+      "draft": false,
+      "source": "https://github.com/pcppcp/op1r-src"
     }
   ],
   "ignore": [

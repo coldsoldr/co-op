@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/supersaw.op1p",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/supersaw.op1p",
       "sha256": "e68707ed97271e245b4ab2071281db704183f7817d00f5eacbfcf13f845800da",
       "sizeBytes": 10593,
-      "version": "80",
-      "requires": "op1r 80",
-      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/supersaw",
+      "version": "83",
+      "requires": "op1r 83",
+      "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/supersaw",
       "savedName": "supersaw"
     }
   ]

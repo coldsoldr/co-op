@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/nostromo.op1p",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/nostromo.op1p",
       "sha256": "0a881704f699c6e5f8d687bdcb052af8ccf5d8218d94cb60a86fb49925f925d0",
       "sizeBytes": 85549,
-      "version": "80",
-      "requires": "op1r 80",
-      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/nostromo",
+      "version": "83",
+      "requires": "op1r 83",
+      "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/nostromo",
       "savedName": "nostromo"
     }
   ]
