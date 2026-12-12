@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/drumplus.op1p",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/drumplus.op1p",
       "sha256": "0cc10062e91ea2863e5472fa0437f2d16d4db54950f95cc3d35eacfdfcc3699f",
       "sizeBytes": 26463,
-      "version": "80",
-      "requires": "op1r 80",
-      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/drumplus",
+      "version": "83",
+      "requires": "op1r 83",
+      "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/drumplus",
       "savedName": "drumplus"
     }
   ]

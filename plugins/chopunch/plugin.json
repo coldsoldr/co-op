@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "chopunch",
+  "name": "Chopunch",
+  "firmware": "op1/op1r",
+  "kind": "feature",
+  "author": "lessavyfav (Chop And Punch 0.25)",
+  "version": "83",
+  "description": "Chopunch, an op1r tool plugin.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://pcppcp.github.io/op1r/web/",
+  "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/chopunch.op1p",
+  "sha256": "190a0257cc4b97ad78b588d540b70b34d0b318a7102fb8b19d3273e0727bc5d7",
+  "sizeBytes": 94309,
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/chopunch",
+  "requires": "op1r 83",
+  "savedName": "chopunch",
+  "tags": [
+    "tool",
+    "op1r"
+  ]
+}

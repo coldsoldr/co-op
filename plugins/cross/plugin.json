@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "cross",
+  "name": "Cross",
+  "firmware": "op1/op1r",
+  "kind": "synth",
+  "author": "Bomb-X",
+  "version": "83",
+  "description": "Cross, an op1r synth plugin.",
+  "license": "GPL-3.0-or-later",
+  "link": "https://pcppcp.github.io/op1r/web/",
+  "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/cross.op1p",
+  "sha256": "1681c372c17f9140cfd5dd37d08ee07028b076ca1699075511deeeb0cdb7acc4",
+  "sizeBytes": 20978,
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/cross",
+  "requires": "op1r 83",
+  "savedName": "cross",
+  "tags": [
+    "synth",
+    "op1r"
+  ]
+}

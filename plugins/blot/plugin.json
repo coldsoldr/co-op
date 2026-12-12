@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/blot.op1p",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/blot.op1p",
       "sha256": "34d6b6d76fe6f092de8ee0d0c802b5638034f0113fda0c68d88a9f9873e16c76",
       "sizeBytes": 9232,
-      "version": "80",
-      "requires": "op1r 80",
-      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/blot",
+      "version": "83",
+      "requires": "op1r 83",
+      "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/blot",
       "savedName": "blot"
     }
   ]

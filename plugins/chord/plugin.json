@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/23ada27ce900d4e14cdd4ccad40085214d25dfe1/data/plugins/chord.op1p",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/chord.op1p",
       "sha256": "47a48ec7e4a996c314688a122f6ca4a2ebbd76104a9dd3e3688052b95d3e5275",
       "sizeBytes": 16164,
-      "version": "80",
-      "requires": "op1r 80",
-      "source": "https://github.com/pcppcp/op1r-src/tree/2c8b61e4a802e1b1fbf9b30b37573d8c857f1a62/synth_sdk/plugins/chord",
+      "version": "83",
+      "requires": "op1r 83",
+      "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/chord",
       "savedName": "chord"
     }
   ]
