@@ -1037,7 +1037,8 @@
       "id": "woof",
       "added": "2026-12-04",
       "source": "https://github.com/lessavyfav/woof",
-      "draft": false
+      "draft": true,
+      "changed": "2026-12-07"
     },
     {
       "id": "chopunch",
@@ -1050,8 +1051,6 @@
       "added": "2026-12-11",
       "draft": false,
       "source": "https://github.com/pcppcp/op1r-src"
-      "draft": true,
-      "changed": "2026-12-07"
     }
   ],
   "ignore": [
