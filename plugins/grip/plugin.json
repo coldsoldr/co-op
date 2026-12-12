@@ -5,7 +5,7 @@
   "firmware": "op1/opus",
   "kind": "fx",
   "author": "ESC_CODE",
-  "version": "1.0.4",
+  "version": "delay-trio-v1.1.0",
   "description": "A compressor for synth, drum or master effects, with RMS detection and a program-dependent response after the dbx 160A. Blend the compressed sound back in with Mix, or, on a drum effect, duck it under the HITS kick.",
   "license": "GPL-3.0-only",
   "link": "https://volkerjunginger.github.io/OP-1/fluke.html#grip",

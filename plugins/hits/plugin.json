@@ -5,7 +5,7 @@
   "firmware": "op1/opus",
   "kind": "synth",
   "author": "ESC_CODE",
-  "version": "1.0.4",
+  "version": "delay-trio-v1.1.0",
   "description": "A synthesized drum kit: 24 pads, each playing one of 17 models adapted from Mutable Instruments Braids, from kicks and metal to plucks and noise. Shape each pad's pitch, timbre and length, make pads choke each other, and add grit with Decimate.",
   "license": "GPL-3.0-only",
   "link": "https://volkerjunginger.github.io/OP-1/fluke.html#hits",
