@@ -722,16 +722,18 @@
     {
       "id": "bubbler",
       "added": "2026-11-14",
-      "draft": false,
+      "draft": true,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-12-04"
+      "polished": "2026-12-04",
+      "changed": "2026-12-08"
     },
     {
       "id": "delayed",
       "added": "2026-11-14",
-      "draft": false,
+      "draft": true,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-12-04"
+      "polished": "2026-12-04",
+      "changed": "2026-12-08"
     },
     {
       "id": "fickle",
@@ -741,9 +743,10 @@
     {
       "id": "fluke",
       "added": "2026-11-14",
-      "draft": false,
+      "draft": true,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-12-04"
+      "polished": "2026-12-04",
+      "changed": "2026-12-05"
     },
     {
       "id": "midireverb",
@@ -760,9 +763,10 @@
     {
       "id": "pitchdelay",
       "added": "2026-11-14",
-      "draft": false,
+      "draft": true,
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "polished": "2026-12-04"
+      "polished": "2026-12-04",
+      "changed": "2026-12-08"
     },
     {
       "id": "pulsesync",
@@ -775,22 +779,25 @@
       "id": "flux",
       "added": "2026-11-16",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": false,
-      "polished": "2026-12-04"
+      "draft": true,
+      "polished": "2026-12-04",
+      "changed": "2026-12-05"
     },
     {
       "id": "grip",
       "added": "2026-11-16",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": false,
-      "polished": "2026-12-04"
+      "draft": true,
+      "polished": "2026-12-04",
+      "changed": "2026-12-05"
     },
     {
       "id": "hits",
       "added": "2026-11-16",
       "source": "https://github.com/VolkerJunginger/OP-1",
-      "draft": false,
-      "polished": "2026-12-04"
+      "draft": true,
+      "polished": "2026-12-04",
+      "changed": "2026-12-05"
     },
     {
       "id": "drift",
@@ -930,30 +937,34 @@
     {
       "id": "fxrack",
       "added": "2026-12-01",
-      "draft": false,
-      "source": "https://github.com/VolkerJunginger/OP-1"
+      "draft": true,
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "changed": "2026-12-05"
     },
     {
       "id": "hvnsg8s",
       "added": "2026-12-01",
       "source": "https://github.com/lessavyfav/heavens-gates",
       "issue": 21,
-      "draft": false,
-      "polished": "2026-12-04"
+      "draft": true,
+      "polished": "2026-12-04",
+      "changed": "2026-12-07"
     },
     {
       "id": "sketchplus",
       "added": "2026-12-01",
       "source": "https://github.com/lessavyfav/sketchplus",
       "issue": 19,
-      "draft": false,
-      "polished": "2026-12-04"
+      "draft": true,
+      "polished": "2026-12-04",
+      "changed": "2026-12-07"
     },
     {
       "id": "sync",
       "added": "2026-12-01",
-      "draft": false,
-      "source": "https://github.com/VolkerJunginger/OP-1"
+      "draft": true,
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "changed": "2026-12-05"
     },
     {
       "id": "opus.countin",
@@ -977,7 +988,8 @@
       "id": "bitsy",
       "added": "2026-12-04",
       "source": "https://github.com/lessavyfav/bitsy",
-      "draft": false
+      "draft": true,
+      "changed": "2026-12-07"
     },
     {
       "id": "granular_robprane",
@@ -1025,7 +1037,8 @@
       "id": "woof",
       "added": "2026-12-04",
       "source": "https://github.com/lessavyfav/woof",
-      "draft": false
+      "draft": true,
+      "changed": "2026-12-07"
     }
   ],
   "ignore": [
