@@ -20,10 +20,10 @@
     {
       "firmware": "op1/hundekraft",
       "link": "https://github.com/lessavyfav/sketchplus/releases/latest",
-      "fileUrl": "https://raw.githubusercontent.com/lessavyfav/sketchplus/402fcef3035ff1a5ccae23595937cf72cbf51e53/sketchplus.knl",
-      "sha256": "74b3a524a86177e362aeb7be19a62d519eec521ce8cc04d389dcea42e8b0a72e",
-      "sizeBytes": 47420,
-      "version": "0.41",
+      "fileUrl": "https://raw.githubusercontent.com/lessavyfav/sketchplus/c47d5051eb4507a22906f029570bc1cd740845f8/sketchplus.knl",
+      "sha256": "62a5adedf375e46dff5aa61c172dab5ad932623435e098302ffb89150c83068f",
+      "sizeBytes": 57440,
+      "version": "0.46",
       "requires": "hundekraft 3.3.1",
       "source": "https://github.com/lessavyfav/sketchplus"
     },
