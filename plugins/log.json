@@ -881,8 +881,9 @@
       "id": "hollow_saint",
       "added": "2026-11-21",
       "source": "https://github.com/SammiBabe666/Project_Hollow_Saint",
-      "draft": false,
-      "polished": "2026-12-04"
+      "draft": true,
+      "polished": "2026-12-04",
+      "changed": "2026-12-15"
     },
     {
       "id": "crossword",
