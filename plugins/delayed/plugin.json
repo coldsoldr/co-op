@@ -28,12 +28,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/delayed.op1p",
-      "sha256": "ee105eac74cc901be369f9114c7aeb9d66807201a5a65de4f22bac2960a30baf",
-      "sizeBytes": 125294,
-      "version": "83",
-      "requires": "op1r 83",
-      "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/delayed",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/62a3a9db02f635c992e692d9adffffa6a27cf21a/data/plugins/delayed.op1p",
+      "sha256": "80ba75f1116cbe4d1fc371d47f24404cb58fa5b0a355d8f3daa383aa1974c39b",
+      "sizeBytes": 128742,
+      "version": "84",
+      "requires": "op1r 84",
+      "source": "https://github.com/pcppcp/op1r-src/tree/44b84fc7ba410a9ab317e2e3ebf1c295769ed106/synth_sdk/plugins/delayed",
       "savedName": "delayed"
     }
   ]

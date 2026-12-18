@@ -22,12 +22,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/eva.op1p",
-      "sha256": "eb57cc06d3ee9792d5882f3273135c50a3bd02fedf731dd26538c3eb9ef91279",
-      "sizeBytes": 87598,
-      "version": "83",
-      "requires": "op1r 83",
-      "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/eva",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/62a3a9db02f635c992e692d9adffffa6a27cf21a/data/plugins/eva.op1p",
+      "sha256": "8ad9410f2395ce3e296afff0716fa9039e5430bd4c677d00848b05aca010c594",
+      "sizeBytes": 87643,
+      "version": "84",
+      "requires": "op1r 84",
+      "source": "https://github.com/pcppcp/op1r-src/tree/44b84fc7ba410a9ab317e2e3ebf1c295769ed106/synth_sdk/plugins/eva",
       "savedName": "eva"
     }
   ]

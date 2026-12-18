@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/aether.op1p",
-      "sha256": "937db76f9f9c74d11b4dbb08415318682cd839d69a088ca9068887d4defa3278",
-      "sizeBytes": 24786,
-      "version": "83",
-      "requires": "op1r 83",
-      "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/aether",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/62a3a9db02f635c992e692d9adffffa6a27cf21a/data/plugins/aether.op1p",
+      "sha256": "cd956edc0a9011d0bd1ec2833142d4fdfe18e848ac0a97018db2c4a038351b43",
+      "sizeBytes": 24839,
+      "version": "84",
+      "requires": "op1r 84",
+      "source": "https://github.com/pcppcp/op1r-src/tree/44b84fc7ba410a9ab317e2e3ebf1c295769ed106/synth_sdk/plugins/aether",
       "savedName": "aether"
     }
   ]
