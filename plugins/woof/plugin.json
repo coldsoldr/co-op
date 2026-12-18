@@ -19,10 +19,10 @@
     {
       "firmware": "op1/hundekraft",
       "link": "https://github.com/lessavyfav/woof/releases/latest",
-      "fileUrl": "https://raw.githubusercontent.com/lessavyfav/woof/a32943970806acaf9a044ed9e153457a4a9799e9/woof.knl",
-      "sha256": "6c4aa51ee16db17848d489d7465e54989e4c91e6e9bf5df5d9185cdaedbc5105",
-      "sizeBytes": 79576,
-      "version": "0.16",
+      "fileUrl": "https://raw.githubusercontent.com/lessavyfav/woof/becba875490d53cd8f408189f1ed5d01867459c0/woof.knl",
+      "sha256": "f4d5b941109a8a97045801792d54f63fdc6daa92070aca977be0ff3f731e9186",
+      "sizeBytes": 93068,
+      "version": "0.25",
       "requires": "hundekraft 3.3.1",
       "source": "https://github.com/lessavyfav/woof"
     },

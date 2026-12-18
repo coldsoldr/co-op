@@ -19,10 +19,10 @@
     {
       "firmware": "op1/hundekraft",
       "link": "https://github.com/lessavyfav/bitsy/releases/latest",
-      "fileUrl": "https://raw.githubusercontent.com/lessavyfav/bitsy/9e81e94434ed6f1f2baf753a845690bdba40eca6/bitsy.knl",
-      "sha256": "9cf5db2512c27ef19a593076ca90bba1104b406ac8d023b391da5f07e9a59d03",
-      "sizeBytes": 15380,
-      "version": "0.8",
+      "fileUrl": "https://raw.githubusercontent.com/lessavyfav/bitsy/845b8f1604feb4dc31d90eae28ed4d5e6b588359/bitsy.knl",
+      "sha256": "8d9b5daf5d63562695418f96430db2eedd977662109ffda5f304779531354077",
+      "sizeBytes": 20868,
+      "version": "0.12",
       "requires": "hundekraft 3.3.1",
       "source": "https://github.com/lessavyfav/bitsy"
     },
