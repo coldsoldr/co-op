@@ -23,12 +23,12 @@
     {
       "firmware": "op1/op1r",
       "link": "https://pcppcp.github.io/op1r/web/",
-      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/f0a1c8a50e04237bf6b60532efedce4ba09c27da/data/plugins/fmbell.op1p",
-      "sha256": "41deb6d898782a12310634c2f15858d9efac7777e8a18e33c40493911693ea1e",
-      "sizeBytes": 5985,
-      "version": "83",
-      "requires": "op1r 83",
-      "source": "https://github.com/pcppcp/op1r-src/tree/69ee4112fde9a7fbd68ebde73c6a790fabeff0b2/synth_sdk/plugins/fmbell",
+      "fileUrl": "https://raw.githubusercontent.com/pcppcp/op1r/62a3a9db02f635c992e692d9adffffa6a27cf21a/data/plugins/fmbell.op1p",
+      "sha256": "f481f2eedcedf0ed3258f5572933d590834d91b66fdd74136d962d9074ea560f",
+      "sizeBytes": 6034,
+      "version": "84",
+      "requires": "op1r 84",
+      "source": "https://github.com/pcppcp/op1r-src/tree/44b84fc7ba410a9ab317e2e3ebf1c295769ed106/synth_sdk/plugins/fmbell",
       "savedName": "fmbell"
     }
   ]
