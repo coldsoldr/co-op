@@ -1052,6 +1052,12 @@
       "added": "2026-12-11",
       "draft": false,
       "source": "https://github.com/pcppcp/op1r-src"
+    },
+    {
+      "id": "hitsmd",
+      "added": "2026-12-26",
+      "source": "https://github.com/VolkerJunginger/OP-1",
+      "draft": true
     }
   ],
   "ignore": [
