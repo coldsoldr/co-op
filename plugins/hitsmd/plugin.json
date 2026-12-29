@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "hitsmd",
+  "name": "HITSMD",
+  "firmware": "op1/opus",
+  "kind": "synth",
+  "author": "ESC_CODE",
+  "description": "A 33-model drum synthesizer for the original OP-1, created by Volker Junginger / ESC_CODE. 24 pads, up to six simultaneous voices, model-specific parameters, choke groups and SRR. Requires firmware 246 and OPUS Core 2.69 or newer.",
+  "link": "https://github.com/VolkerJunginger/OP-1/tree/main/HitsMD",
+  "screenshot": "screenshot.png",
+  "manual": "manual.md",
+  "source": "https://github.com/VolkerJunginger/OP-1",
+  "requires": "opus 2.69",
+  "tags": [
+    "synth",
+    "drum",
+    "opus"
+  ]
+}
