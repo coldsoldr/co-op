@@ -16,7 +16,7 @@
     {
       "firmware": "op1/hundekraft",
       "link": "https://hundekraft.github.io/op1-workshop/",
-      "requires": "hundekraft 3.3.2",
+      "requires": "hundekraft 3.3.3",
       "source": "https://github.com/Hundekraft/op1-workshop"
     },
     {

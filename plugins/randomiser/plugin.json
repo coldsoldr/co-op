@@ -17,7 +17,7 @@
     {
       "firmware": "op1/hundekraft",
       "link": "https://hundekraft.github.io/op1-workshop/",
-      "requires": "hundekraft 3.3.2",
+      "requires": "hundekraft 3.3.3",
       "source": "https://github.com/pcppcp/op1r-src/tree/7cf11afc2bade31f0fb08d3af877b9bb04f970bd/synth_sdk/rnd"
     },
     {
